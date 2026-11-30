@@ -193,6 +193,31 @@
    ]
   },
   {
+   "id": "107725",
+   "name": "University of Arkansas Hope-Texarkana",
+   "type": "Community/technical college",
+   "city": "Hope",
+   "state": "AR",
+   "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
+   "programs": [
+    {
+     "name": "AI, Certificate of Proficiency",
+     "award": "Certificate",
+     "award_detail": "Certificate of Proficiency",
+     "status": "offered",
+     "source_url": "https://uaht.edu/academics/degree_plans/26-27%20AAS%20Cybersecurity%20Degree%20Plan.pdf#page=3",
+     "as_of": "2026-11-30"
+    }
+   ],
+   "grants": [],
+   "partners": [],
+   "kind": "prog",
+   "xy": [
+    543.1,
+    420.3
+   ]
+  },
+  {
    "id": "111887",
    "name": "Cerritos College",
    "type": "Community/technical college",
@@ -8559,46 +8584,46 @@
    "year": 2020,
    "us": 2,
    "tx": 1,
-   "unknown": "210"
+   "unknown": "211"
   },
   {
    "year": 2021,
    "us": 3,
    "tx": 1,
-   "unknown": "210"
+   "unknown": "211"
   },
   {
    "year": 2022,
    "us": 4,
    "tx": 1,
-   "unknown": "210"
+   "unknown": "211"
   },
   {
    "year": 2023,
    "us": 10,
    "tx": 2,
-   "unknown": "210"
+   "unknown": "211"
   },
   {
    "year": 2024,
    "us": 22,
    "tx": 2,
-   "unknown": "210"
+   "unknown": "211"
   },
   {
    "year": 2025,
    "us": 36,
    "tx": 6,
-   "unknown": "210"
+   "unknown": "211"
   },
   {
    "year": 2026,
    "us": 65,
    "tx": 17,
-   "unknown": "210"
+   "unknown": "211"
   }
  ],
- "growth_unknown_us": "210",
+ "growth_unknown_us": "211",
  "growth_progs": [
   {
    "unitid": "225423",
