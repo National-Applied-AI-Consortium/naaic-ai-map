@@ -16,23 +16,27 @@ A check of each program page on Nov 13, 2026 confirmed 19 of the 26 rows, and th
 | 1 | Ocean County College, Toms River, NJ | Artificial Intelligence Certificate | The Nov 13 check found that the Computer Science AS page no longer lists an AI option. The Nov 28 check found AI courses but no certificate; it may be discontinued. | https://www.ocean.edu/area-of-study/artificial-intelligence-al |
 | 2 | Texas Tech University, Lubbock, TX | Online Bachelor of Science in Human-Centered Artificial Intelligence | A university, so never a map dot. Its row only counted toward the growth table. | https://www.depts.ttu.edu/online/programs/bachelors/human-centered-ai/ |
 
-## New colleges from the Nov 13 check, not added yet (6)
+## New colleges from the Nov 13 check, not added yet (3)
 
 The Nov 13, 2026 check found these programs at colleges that are not on the map. The Nov 28, 2026 check confirmed 4 of
-the 10 from official pages, and they are on the map. The 6 below wait for a program page that shows the college offers
-it now as a credit credential, or for a decision on how the map treats it.
+the 10 from official pages, and they are on the map, and University of Arkansas Hope-Texarkana joined on Nov 30. Nash
+and Wilson are left off by decision (below). The 3 below wait for a program page that shows the college offers it now
+as a credit credential.
 
 | # | College | Program | Why it waits | Current source |
 |---|---|---|---|---|
 | 1 | Black River Technical College, Pocahontas, AR | AI for Business | The official page is the college's career training site, which awards a certificate of completion for course hours. That is noncredit, and the map lists credit credentials only. | https://careertraining.blackrivertech.edu/artificial-intelligence-ai-programs/ |
-| 2 | University of Arkansas Hope-Texarkana, Hope, AR | Certificate of Proficiency in Artificial Intelligence | The 2026-27 catalog shows a 12-credit Certificate of Proficiency stacked inside the Cybersecurity AAS, not a standalone certificate. Needs a decision on stackable certificates. | https://uaht.edu/academics/degree_plans/26-27%20AAS%20Cybersecurity%20Degree%20Plan.pdf |
-| 3 | Saddleback College, Mission Viejo, CA | Artificial Intelligence (AI) Foundations certificate | Planned for 2027. Source is a committee agenda. Not in the 2026-27 catalog or its spring 2027 addendum, which list only AI courses. | https://www.saddleback.edu/sites/default/files/2026-02/2-24-26_cc_agenda.pdf |
-| 4 | Nash Community College, Rocky Mount, NC | Artificial Intelligence Engineer AAS (A25710), with Wayne Community College | Nash's 2026-27 catalog lists it, but Wayne awards the degree, and Wayne's program is on the map. Needs a decision on whether a partner college gets its own dot. Nash stays the other end of a partnership line. | https://www.nashcc.edu/wp-content/uploads/NCC-Catalog-2026-2027-FINAL4.pdf#page=286 |
-| 5 | Wilson Community College, Wilson, NC | AAS in Artificial Intelligence (A25710), with Wayne Community College | Wilson has a program page, but Wayne awards the degree. Same decision as Nash. | https://www.wilsoncc.edu/programs/artificial-intelligence/ |
-| 6 | Spokane Falls Community College, Spokane, WA | Yearlong AI certificate | Source is a news article. The Nov 28 check found no official page. | https://www.govtech.com/education/higher-ed/spokane-falls-ccs-new-ai-certificate-focuses-on-cybersecurity-health |
+| 2 | Saddleback College, Mission Viejo, CA | Artificial Intelligence (AI) Foundations certificate | Planned for 2027. Source is a committee agenda. Not in the 2026-27 catalog or its spring 2027 addendum, which list only AI courses. | https://www.saddleback.edu/sites/default/files/2026-02/2-24-26_cc_agenda.pdf |
+| 3 | Spokane Falls Community College, Spokane, WA | Yearlong AI certificate | Source is a news article. The Nov 28 check found no official page. | https://www.govtech.com/education/higher-ed/spokane-falls-ccs-new-ai-certificate-focuses-on-cybersecurity-health |
 
 ## Left off the map by decision (not a data problem)
 
+- **Nash Community College**, Rocky Mount, NC, and **Wilson Community College**, Wilson, NC, offer Wayne Community
+  College's Artificial Intelligence Engineer AAS (A25710) to their students. Nash lists it in its 2026-27 catalog
+  (https://www.nashcc.edu/wp-content/uploads/NCC-Catalog-2026-2027-FINAL4.pdf#page=286) and Wilson has a program page
+  (https://www.wilsoncc.edu/programs/artificial-intelligence/), but Wayne awards the degree. The map counts a program
+  once, at the college that awards it, so Wayne has the dot and Nash and Wilson stay the other ends of partnership
+  lines, like Wayne's other partner colleges.
 - **Bridgerland Technical College**, Logan, UT, is a less-than-2-year technical college. It is kept off the map by
   decision, not because its evidence is weak. It is still named in one public news item: the EDC "AI Across
   Careers" item on the News page (`site/news/index.html`) lists it among the five partner colleges, because EDC's

@@ -12,14 +12,19 @@ The live build is 5b52939c. The `site/` folder in this repo has changes since th
 
 ## Unreleased (in the repo, not yet live)
 
+- Map: University of Arkansas Hope-Texarkana joins the map with its AI Certificate of Proficiency (12 credits,
+  2026-27 catalog). It is a stackable certificate inside the Cybersecurity AAS, with its own state award code, so it
+  counts like NorthWest Arkansas's Certificate of Proficiency. The map now shows **177 colleges and 274 programs**,
+  and the note under the growth table counts 211 programs with no sourced launch year.
+- `NEEDS-VERIFICATION.md`: Nash and Wilson move to "Left off the map by decision". They offer Wayne's AI Engineer AAS,
+  which Wayne awards, so they stay partnership lines.
 - Map: 9 programs join the map after a Nov 28, 2026 check of official catalog and program pages
   (National-Applied-AI-Consortium/naaic-ai-map-planning#33). 5 colleges join the map: Long Beach City College and
   Southeast Community College (new), and Mississippi Gulf Coast, UCNJ Union College and Central Georgia Technical
   College (already shown for a partnership or a grant). Northwest Vista, Daytona State (2) and West Los Angeles gain a
   program. The map now shows **176 colleges and 273 programs**, and the note under the growth table counts 210
-  programs with no sourced launch year. 3 rows stay in `NEEDS-VERIFICATION.md` for lack of an official page, and 4
-  wait on a decision (a noncredit certificate, a stackable certificate, and 2 colleges whose partner awards the
-  degree).
+  programs with no sourced launch year. 3 rows stay in `NEEDS-VERIFICATION.md` for lack of an official page, and
+  Black River Technical College's certificate stays off because it is noncredit.
 - Map: Hennepin Technical College's AAS and certificate take their 2026-27 catalog names, "Artificial Intelligence
   Associate of Applied Science" and "Artificial Intelligence Occupational Certificate". All 3 Hennepin programs,
   including the Diploma, now link to their own catalog pages.
