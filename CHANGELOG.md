@@ -8,9 +8,29 @@ build folder:
 cd site && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
 ```
 
-The `site/` folder in this repo is build d579118d, which is the live build.
+The live build is 5b52939c. The `site/` folder in this repo has changes since then, listed under Unreleased.
 
 ## Unreleased (in the repo, not yet live)
+
+- Map: 9 programs join the map after a Nov 28, 2026 check of official catalog and program pages
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#33). 5 colleges join the map: Long Beach City College and
+  Southeast Community College (new), and Mississippi Gulf Coast, UCNJ Union College and Central Georgia Technical
+  College (already shown for a partnership or a grant). Northwest Vista, Daytona State (2) and West Los Angeles gain a
+  program. The map now shows **176 colleges and 273 programs**, and the note under the growth table counts 210
+  programs with no sourced launch year. 3 rows stay in `NEEDS-VERIFICATION.md` for lack of an official page, and 4
+  wait on a decision (a noncredit certificate, a stackable certificate, and 2 colleges whose partner awards the
+  degree).
+- Map: Hennepin Technical College's AAS and certificate take their 2026-27 catalog names, "Artificial Intelligence
+  Associate of Applied Science" and "Artificial Intelligence Occupational Certificate", and link to their catalog
+  pages.
+- Growth table: Tallahassee State College's AI Practitioner row is dated Nov 13, 2026, the check that updated its link.
+- Map page: on screens narrower than 600px, the credential filter chips use short labels ("All", "Certificate",
+  "Associate", "Bachelor's") on one row, so they no longer push south Florida below the first screen. Below about
+  340px the row scrolls sideways. "Updated" moves to Nov 30, 2026.
+
+## Nov 18, 2026 (2)
+
+### 5b52939c: Hillsborough, Hennepin, UH Maui, Houston, Bristol and St. Petersburg fixes (current)
 
 - Map: Hillsborough Community College is renamed Hillsborough College, its current name, and its program links to the
   college's new site (hcfl.edu). Tallahassee State College's AI Practitioner certificate links to the 2026-27 catalog.
@@ -26,7 +46,7 @@ The `site/` folder in this repo is build d579118d, which is the live build.
 
 ## Nov 18, 2026
 
-### d579118d: 121 programs back or added, 67 new colleges, state-level hover and zoom, new heading (current)
+### d579118d: 121 programs back or added, 67 new colleges, state-level hover and zoom, new heading
 - Map: 19 of the 26 programs hidden since build 58c81b71 for an unconfirmed launch year are back, after a Nov 13, 2026
   check of each program page. 11 colleges return to the map, and 6 colleges already on it gain a program. The map now
   shows **105 colleges and 164 programs** (was 94 and 145). The restored programs show no launch year, so the note
