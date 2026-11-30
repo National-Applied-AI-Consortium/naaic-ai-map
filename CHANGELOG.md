@@ -21,8 +21,8 @@ The live build is 5b52939c. The `site/` folder in this repo has changes since th
   wait on a decision (a noncredit certificate, a stackable certificate, and 2 colleges whose partner awards the
   degree).
 - Map: Hennepin Technical College's AAS and certificate take their 2026-27 catalog names, "Artificial Intelligence
-  Associate of Applied Science" and "Artificial Intelligence Occupational Certificate", and link to their catalog
-  pages.
+  Associate of Applied Science" and "Artificial Intelligence Occupational Certificate". All 3 Hennepin programs,
+  including the Diploma, now link to their own catalog pages.
 - Growth table: Tallahassee State College's AI Practitioner row is dated Nov 13, 2026, the check that updated its link.
 - Map page: on screens narrower than 600px, the credential filter chips use short labels ("All", "Certificate",
   "Associate", "Bachelor's") on one row, so they no longer push south Florida below the first screen. Below about
