@@ -14,7 +14,7 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Dec 1, 2026
 
-### a93c7d7b: 10 programs from the Nov 28 check, UA Hope-Texarkana, Hennepin catalog names, one-row chips on phones (current)
+### a93c7d7b: 9 programs from the Nov 28 check, UA Hope-Texarkana, Hennepin catalog names, one-row chips on phones (current)
 
 - Map: University of Arkansas Hope-Texarkana joins the map with its AI Certificate of Proficiency (12 credits,
   2026-27 catalog). It is a stackable certificate inside the Cybersecurity AAS, with its own state award code, so it
