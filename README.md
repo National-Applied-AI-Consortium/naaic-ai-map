@@ -26,8 +26,9 @@ Programs not yet confirmed as offered are left out of the published data. They a
 | `data/ipeds_cip110102_by_year.csv` | Public IPEDS completions for CIP 11.0102 (Artificial Intelligence) by award year, with community college columns and a `source_url` and `as_of` on every row. |
 | `data/ipeds_cip110102_by_award_level.csv`, `data/ipeds_cip110102_community_colleges.csv` | The same completions by award level, and college by college for community colleges. |
 | `docs/ipeds-cip-11.0102.md` | What the IPEDS row counts, whether it matches NCES, and the history of the code. |
-| `scripts/site_data.py` | Moves the data between `data/naaic-map.json` and `site/index.html`, and checks both. |
-| `scripts/test_site_data.py` | Tests for the "As featured in" rules in the data check. Run `python3 scripts/test_site_data.py`. |
+| `scripts/site_data.py` | Moves the data between `data/naaic-map.json` and `site/index.html`, and checks both. Also exports the verification worklist and records its results. |
+| `scripts/test_site_data.py` | Tests for the data check and the verification worklist. Run `python3 scripts/test_site_data.py`. |
+| `data/verification-checks.csv` | Results of checks made from the verification worklist: outcome, method and date of each check. Created by the first `record`. |
 | `scripts/test_credential_filter.mjs` | Tests for the map's credential filter. Run `node scripts/test_credential_filter.mjs`. |
 | `scripts/project_xy.py`, `scripts/geo.mjs` | Look up a college in IPEDS and work out its dot position on the map. |
 | `scripts/refresh_ipeds.py` | Downloads the IPEDS college directory file. |
@@ -143,6 +144,31 @@ Updates are made by hand in reviewed batches. Nothing updates on its own.
    python3 -m http.server 8000 --directory site
    ```
    Some college sites block scripted requests, so open any link that fails in a browser before removing it.
+
+## Verification worklist
+
+Someone without repo access can check programs from a spreadsheet, and their results come back into the data.
+
+1. **Export the worklist.**
+   ```sh
+   python3 scripts/site_data.py worklist     # writes data/candidates/verification-worklist.csv
+   ```
+   It has one row per program on the map and one per program row in `NEEDS-VERIFICATION.md`: college, program,
+   type, status, launch year, source link and what still needs confirming. It opens in Excel or Google Sheets.
+2. **Send it out.** The checker fills in the result columns: outcome (confirmed, changed, not offered, no answer),
+   method (website, catalog, email, phone, other), the date checked, any launch year found, a link to the evidence and
+   a short note. They leave the first columns as they are and keep names, emails and phone numbers out.
+3. **Bring the results back.** Save the sheet as CSV, then:
+   ```sh
+   python3 scripts/site_data.py record path/to/worklist.csv
+   python3 scripts/site_data.py check
+   ```
+   `record` adds each filled-in row to `data/verification-checks.csv`, keeping only the program and result columns.
+   It writes nothing if any row has an unknown outcome or method, a bad date, an email address or phone number in the
+   note, or a program that is not on the current worklist. `check` checks the same rules.
+
+A recorded check doesn't change the map. Add or change a program from it by the steps in "How to refresh" and
+`NEEDS-VERIFICATION.md`, with a public source.
 
 ## How changes go live
 

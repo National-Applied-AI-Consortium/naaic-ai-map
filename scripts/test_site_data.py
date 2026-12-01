@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Tests for the data check in site_data.py. Run from the repo root: python3 scripts/test_site_data.py"""
-import unittest
+import contextlib, csv, io, pathlib, tempfile, unittest
+from unittest import mock
 
-from site_data import featured_problems, launch_problems
+import site_data
+from site_data import check_problems, featured_problems, launch_problems, needs_rows
 
 LOGO = "data:image/png;base64,iVBORw0KGgo="
 
@@ -74,6 +76,71 @@ class ProgramStatus(unittest.TestCase):
 
     def test_program_without_a_status_is_a_problem(self):
         self.assertEqual(len(launch_problems({}, "program x")), 1)
+
+
+NEEDS_MD = """## Still off the map (1 rows)
+
+| # | College | Program | Why it is still off | Program source |
+|---|---|---|---|---|
+| 1 | Sample College, Townville, NJ | AI Certificate | No program page. | https://example.edu/ai |
+"""
+
+
+def result(**changes):
+    r = {"unitid": "1", "college": "C", "program": "P", "outcome": "confirmed", "method": "website",
+         "checked_on": "2026-11-30", "found_launch_year": "", "evidence_url": "", "note": ""}
+    r.update(changes)
+    return r
+
+
+def save(path, rows):
+    with path.open("w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(rows)
+
+
+class Worklist(unittest.TestCase):
+    def test_needs_verification_table_rows_become_worklist_rows(self):
+        [r] = needs_rows(NEEDS_MD)
+        self.assertEqual((r["college"], r["state"], r["program"]), ("Sample College", "NJ", "AI Certificate"))
+        self.assertEqual((r["status"], r["source_url"]), ("Still off the map", "https://example.edu/ai"))
+        self.assertIn("No program page.", r["to_confirm"])
+
+    def test_complete_result_is_fine(self):
+        self.assertEqual(check_problems(result(found_launch_year="2024", evidence_url="https://example.edu"), "x"), [])
+
+    def test_contact_details_in_a_note_are_a_problem(self):
+        for note in ["asked dean@example.edu", "call (555) 123-4567", "555.123.4567"]:
+            self.assertEqual(len(check_problems(result(note=note), "x")), 1, note)
+
+    def test_unknown_outcome_method_or_date_is_a_problem(self):
+        self.assertEqual(len(check_problems(result(outcome="yes"), "x")), 1)
+        self.assertEqual(len(check_problems(result(method="fax"), "x")), 1)
+        self.assertEqual(len(check_problems(result(checked_on="Nov 30"), "x")), 1)
+        self.assertEqual(len(check_problems(result(checked_on="2999-01-01"), "x")), 1)
+
+    def test_recorded_sample_result_passes_the_data_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            sheet, log = d / "worklist.csv", d / "checks.csv"
+            with mock.patch.object(site_data, "CHECKS", log), contextlib.redirect_stdout(io.StringIO()):
+                site_data.worklist(sheet)
+                with sheet.open(encoding="utf-8-sig") as f:
+                    rows = list(csv.reader(f))
+                rows[1][9:15] = ["Confirmed", "Catalog", "11/30/2026", "2024", "https://example.edu", "AAS page"]
+                rows[2][9:12] = ["confirmed", "email", "2026-11-30"]
+                rows[2][14] = "registrar said yes, registrar@example.edu"
+                save(sheet, rows)
+                with self.assertRaises(SystemExit):
+                    site_data.record(sheet)
+                self.assertFalse(log.exists())
+
+                rows[2][9] = ""
+                save(sheet, rows)
+                site_data.record(sheet)
+                site_data.record(sheet)
+                self.assertEqual(site_data.check(), 0)
+            [r] = site_data.read_checks(log)
+            self.assertEqual((r["unitid"], r["outcome"], r["checked_on"]), (rows[1][0], "confirmed", "2026-11-30"))
 
 
 if __name__ == "__main__":

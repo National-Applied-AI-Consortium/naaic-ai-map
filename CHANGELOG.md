@@ -12,6 +12,12 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Repo: `scripts/site_data.py worklist` exports a verification worklist, a CSV with one row per program on the map
+  and per program row in `NEEDS-VERIFICATION.md`, for someone without repo access to check. `site_data.py record`
+  brings the filled-in results back into `data/verification-checks.csv` (outcome, method and date of each check, no
+  personal contact details), and `check` validates that file (National-Applied-AI-Consortium/naaic-ai-map-planning#5).
+  The live map doesn't change.
+
 ## Dec 1, 2026
 
 ### a93c7d7b: 9 programs from the Nov 28 check, UA Hope-Texarkana, Hennepin catalog names, one-row chips on phones (current)
