@@ -192,3 +192,23 @@ test("the filter picks up a new credential type from one new table row (naaic-ai
   assert.equal(p.run(`TY(C.tracked)`), "tt");
   assert.deepEqual(p.types(), ["tc", "tt", "ta", "tb"]);
 });
+
+test("the new-in-year ring marks any program that starts that year, including a second program (naaic-ai-map-planning#8)", () => {
+  const { run } = page();
+  const ringed = (Y, cred = null) => JSON.parse(run(`cred=${JSON.stringify(cred)};JSON.stringify(progC().filter(c=>isNew(c,${Y})).map(c=>c.id))`));
+  assert.deepEqual(ringed(2022), ["assocAndCert"]);
+  assert.deepEqual(ringed(2023), ["certOnly"]);
+  assert.deepEqual(ringed(2024), ["assocAndCert"]);
+  assert.deepEqual(ringed(2026), []);
+  assert.deepEqual(ringed(2020), [], "the first slider year also holds earlier starts, so nothing is new in it");
+  assert.deepEqual(ringed(2024, "ta"), [], "with a filter on, only the matching credential counts");
+  assert.deepEqual(ringed(2022, "ta"), ["assocAndCert"]);
+});
+
+test("a program without a confirmed start year never gets the ring", () => {
+  const { run } = page([college("c", cert("Undated")), college("d", assoc("Unsure")), college("e", cert("Approved"))], [
+    { unitid: "d", name: "Unsure", fy: 2024, conf: "medium" },
+    { unitid: "e", name: "Approved", fy: 2025, method: "board_approval" },
+  ]);
+  for (const Y of [2021, 2024, 2025, 2026]) assert.equal(run(`cred=null;progC().some(c=>isNew(c,${Y}))`), false);
+});
