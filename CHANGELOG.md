@@ -12,6 +12,14 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- About: opens with the question the map answers, "Who is teaching AI today?", and what it offers faculty and
+  government and industry leaders. A new "What counts as a program" section publishes the inclusion rules: AI
+  credentials a college awards, launched and shown by an official college source, each with a source link and a
+  checked date. The Method text now matches how launch years work (programs with no sourced year stay on the map
+  as "start year not found"; the old text said they were left off) and how dot color works while a credential
+  filter is on. The page title and description lead with the same question
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#10).
+
 ## Dec 1, 2026
 
 ### a93c7d7b: 9 programs from the Nov 28 check, UA Hope-Texarkana, Hennepin catalog names, one-row chips on phones (current)
