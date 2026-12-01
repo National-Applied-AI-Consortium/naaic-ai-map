@@ -8,9 +8,13 @@ build folder:
 cd site && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
 ```
 
-The live build is 5b52939c. The `site/` folder in this repo has changes since then, listed under Unreleased.
+The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
+
+## Dec 1, 2026
+
+### a93c7d7b: 9 programs from the Nov 28 check, UA Hope-Texarkana, Hennepin catalog names, one-row chips on phones (current)
 
 - Map: University of Arkansas Hope-Texarkana joins the map with its AI Certificate of Proficiency (12 credits,
   2026-27 catalog). It is a stackable certificate inside the Cybersecurity AAS, with its own state award code, so it
@@ -35,7 +39,7 @@ The live build is 5b52939c. The `site/` folder in this repo has changes since th
 
 ## Nov 18, 2026 (2)
 
-### 5b52939c: Hillsborough, Hennepin, UH Maui, Houston, Bristol and St. Petersburg fixes (current)
+### 5b52939c: Hillsborough, Hennepin, UH Maui, Houston, Bristol and St. Petersburg fixes
 
 - Map: Hillsborough Community College is renamed Hillsborough College, its current name, and its program links to the
   college's new site (hcfl.edu). Tallahassee State College's AI Practitioner certificate links to the 2026-27 catalog.
