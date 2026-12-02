@@ -19,6 +19,11 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
   as "start year not found"; the old text said they were left off) and how dot color works while a credential
   filter is on. The page title and description lead with the same question
   (National-Applied-AI-Consortium/naaic-ai-map-planning#10).
+- Repo: `scripts/site_data.py worklist` exports a verification worklist, a CSV with one row per program on the map
+  and per program row in `NEEDS-VERIFICATION.md`, for someone without repo access to check. `site_data.py record`
+  brings the filled-in results back into `data/verification-checks.csv` (outcome, method and date of each check, no
+  personal contact details), and `check` validates that file (National-Applied-AI-Consortium/naaic-ai-map-planning#5).
+  The live map doesn't change.
 
 ## Dec 1, 2026
 
