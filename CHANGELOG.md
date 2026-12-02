@@ -12,6 +12,12 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Map page: as you move the year slider, a teal ring marks each college with a program that started in that year, and
+  the counter adds "N with a new program". The ring sits outside the dot, so the dot keeps its credential color, and
+  the legend explains it. A second program at a college already on the map now counts as new; the ring removed in
+  build a2c82bd5 looked only at a college's first program year. Programs with no sourced start year, or one that
+  needs confirmation, get no ring. With a credential filter on, only that credential's programs count
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#8).
 - About: opens with the question the map answers, "Who is teaching AI today?", and what it offers faculty and
   government and industry leaders. A new "What counts as a program" section publishes the inclusion rules: AI
   credentials a college awards, launched and shown by an official college source, each with a source link and a
