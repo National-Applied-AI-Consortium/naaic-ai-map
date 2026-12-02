@@ -12,17 +12,18 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
-- Map page: as you move the year slider, a teal ring marks each college with a program that started in that year, and
-  the counter adds "N with a new program". The ring sits outside the dot, so the dot keeps its credential color, and
-  the legend explains it. A second program at a college already on the map now counts as new; the ring removed in
-  build a2c82bd5 looked only at a college's first program year. Programs with no sourced start year, or one that
-  needs confirmation, get no ring. With a credential filter on, only that credential's programs count
-  (National-Applied-AI-Consortium/naaic-ai-map-planning#8).
+- Map page: the timeline is tabled for now. The play button, year slider and year ticks are gone, and the map
+  always shows today's view. The new-in-year ring, which only worked with the slider, never went live and is removed
+  with it (National-Applied-AI-Consortium/naaic-ai-map-planning#34, #8). The growth table is unchanged.
+- Map page: the college list no longer labels programs "start year not found". A program with no sourced start
+  year shows no year. The counter drops the matching count.
+- Repo: `docs/adr/0001-what-counts-on-the-map.md` records what counts as a program, what proves it, and how a row
+  is verified when AI is used. `AGENTS.md` points to it (National-Applied-AI-Consortium/naaic-ai-map-planning#2).
 - About: opens with the question the map answers, "Who is teaching AI today?", and what it offers faculty and
   government and industry leaders. A new "What counts as a program" section publishes the inclusion rules: AI
   credentials a college awards, launched and shown by an official college source, each with a source link and a
-  checked date. The Method text now matches how launch years work (programs with no sourced year stay on the map
-  as "start year not found"; the old text said they were left off) and how dot color works while a credential
+  checked date. The Method text now matches how launch years work (programs with no sourced year stay on the map;
+  the old text said they were left off) and how dot color works while a credential
   filter is on. The page title and description lead with the same question
   (National-Applied-AI-Consortium/naaic-ai-map-planning#10).
 - Repo: `scripts/site_data.py worklist` exports a verification worklist, a CSV with one row per program on the map
