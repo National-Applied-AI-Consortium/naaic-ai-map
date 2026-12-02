@@ -10,6 +10,8 @@ Usage (from the repo root):
   python3 scripts/site_data.py ipeds     # data/ipeds_cip110102_by_year.csv -> the ipeds rows in data/naaic-map.json
   python3 scripts/site_data.py embed     # data/naaic-map.json -> site/index.html
   python3 scripts/site_data.py check     # validate data and site; non-zero exit on any problem
+  python3 scripts/site_data.py worklist [FILE]  # every map program and NEEDS-VERIFICATION.md row -> a CSV to check
+  python3 scripts/site_data.py record FILE      # results filled in on that CSV -> data/verification-checks.csv
 """
 import csv, datetime, json, pathlib, re, sys, xml.etree.ElementTree as ET
 
@@ -17,6 +19,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "site" / "index.html"
 DATA = ROOT / "data" / "naaic-map.json"
 IPEDS = ROOT / "data" / "ipeds_cip110102_by_year.csv"
+NEEDS = ROOT / "NEEDS-VERIFICATION.md"
+CHECKS = ROOT / "data" / "verification-checks.csv"
+WORKLIST = ROOT / "data" / "candidates" / "verification-worklist.csv"
 PREFIX = "const D="
 
 
@@ -145,6 +150,126 @@ def ipeds():
     print("ipeds completers:", {r["year"]: r["completers"] for r in D["ipeds"]})
 
 
+# The worklist's columns. The checker fills in RESULT; a hint in brackets after a heading is for the checker only.
+ROW = ["unitid", "college", "state", "program", "type", "status", "launch_year", "source_url", "to_confirm"]
+RESULT = ["outcome (confirmed, changed, not offered, no answer)", "method (website, catalog, email, phone, other)",
+          "checked_on (YYYY-MM-DD)", "found_launch_year", "evidence_url",
+          "note (no names, emails or phone numbers)"]
+OUTCOMES = {"confirmed", "changed", "not offered", "no answer"}
+METHODS = {"website", "catalog", "email", "phone", "other"}
+CHECK_COLS = ["unitid", "college", "program", "outcome", "method", "checked_on", "found_launch_year", "evidence_url", "note"]
+
+
+def needs_rows(md):
+    """The program rows in the tables of NEEDS-VERIFICATION.md, with the section each sits under as its status."""
+    rows, section, table = [], "", []
+    for line in md.split("\n") + [""]:
+        if line.startswith("## "):
+            section = re.sub(r"\s*\(\d+( rows?)?\)$", "", line[3:].strip())
+        if line.startswith("|"):
+            table.append([c.strip() for c in line.strip().strip("|").split("|")])
+            continue
+        if len(table) > 2 and "College" in table[0] and "Program" in table[0]:
+            head = table[0]
+            why = next(i for i, h in enumerate(head) if h.startswith(("Why", "What the source")))
+            src = next(i for i, h in enumerate(head) if h.endswith(("Source", "source")))
+            for cells in table[2:]:
+                college, state = cells[head.index("College")], ""
+                if re.search(r", [A-Z]{2}$", college):
+                    college, state = college.rsplit(", ", 2)[0], college[-2:]
+                rows.append({"unitid": "", "college": college, "state": state, "program": cells[head.index("Program")],
+                             "type": "", "status": section, "launch_year": "", "source_url": cells[src].split(" and ")[0],
+                             "to_confirm": "Offered now, as a credit credential? Left off because: " + cells[why]})
+        table = []
+    return rows
+
+
+def worklist_rows(D, md):
+    """One row per program on the map, then one per row in NEEDS-VERIFICATION.md."""
+    fy = {(p["unitid"], p["name"]): p["fy"] for p in D["growth_progs"]}
+    rows = []
+    for c in sorted((c for c in D["inst"] if c["kind"] == "prog"), key=lambda c: (c["state"], c["name"])):
+        for p in c["programs"]:
+            year = fy.get((c["id"], p["name"]), "")
+            rows.append({"unitid": c["id"], "college": c["name"], "state": c["state"], "program": p["name"],
+                         "type": p["award_detail"] or p["award"], "status": p["status"], "launch_year": year,
+                         "source_url": p["source_url"],
+                         "to_confirm": "Still offered" if year else "Launch year (first year offered); still offered"})
+    return rows + needs_rows(md)
+
+
+def worklist(path=WORKLIST):
+    rows = worklist_rows(json.loads(DATA.read_text(encoding="utf-8")), NEEDS.read_text(encoding="utf-8"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as f:  # the BOM makes Excel read the file as UTF-8
+        w = csv.writer(f)
+        w.writerow(ROW + RESULT)
+        w.writerows([r[k] for k in ROW] + [""] * len(RESULT) for r in rows)
+    print(f"wrote {len(rows)} rows to {path}")
+
+
+def check_problems(r, where):
+    """Problems with one recorded check. Checks keep no personal contact details, so a note may not hold an email
+    address or phone number."""
+    problems = []
+    if r["outcome"] not in OUTCOMES:
+        problems.append(f"{where}: outcome {r['outcome']!r} is not one of {sorted(OUTCOMES)}")
+    if r["method"] not in METHODS:
+        problems.append(f"{where}: method {r['method']!r} is not one of {sorted(METHODS)}")
+    if not (len(r["checked_on"]) == 10 and valid_date(r["checked_on"]) and r["checked_on"] <= datetime.date.today().isoformat()):
+        problems.append(f"{where}: checked_on {r['checked_on']!r} must be a past date, YYYY-MM-DD")
+    if r["found_launch_year"] and not re.fullmatch(r"(19|20)\d\d", r["found_launch_year"]):
+        problems.append(f"{where}: found_launch_year {r['found_launch_year']!r} must be a year")
+    if r["evidence_url"] and not re.match(r"^https?://", r["evidence_url"]):
+        problems.append(f"{where}: evidence_url must be a web link")
+    if re.search(r"[\w.+-]+@[\w-]+\.\w|\(?\b\d{3}\)?[-. ]?\d{3}[-. ]\d{4}\b", r["note"]):
+        problems.append(f"{where}: note holds an email address or phone number")
+    return problems
+
+
+def read_checks(path):
+    """The rows of a CSV, keyed by heading without its hint. Excel's plain "CSV" saves in Windows-1252."""
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252")
+    rows = list(csv.reader(text.splitlines()))
+    head = [h.split(" (")[0].strip() for h in rows[0]] if rows else []
+    return [{k: (r[head.index(k)].strip() if k in head and head.index(k) < len(r) else "") for k in head} for r in rows[1:]]
+
+
+def record(path):
+    """Add the filled-in rows of a worklist to data/verification-checks.csv. Only the CHECK_COLS columns are kept,
+    and nothing is written unless every filled-in row is valid."""
+    D = json.loads(DATA.read_text(encoding="utf-8"))
+    known = {(r["unitid"], r["college"], r["program"]) for r in worklist_rows(D, NEEDS.read_text(encoding="utf-8"))}
+    old = read_checks(CHECKS) if CHECKS.exists() else []
+    new, problems = [], []
+    for n, r in enumerate(read_checks(path), 2):
+        if not r.get("outcome"):
+            continue
+        r = {k: r.get(k, "") for k in CHECK_COLS}
+        r["outcome"], r["method"] = r["outcome"].lower(), r["method"].lower()
+        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", r["checked_on"])  # Excel may rewrite dates as M/D/YYYY
+        if m:
+            r["checked_on"] = f"{m[3]}-{int(m[1]):02}-{int(m[2]):02}"
+        where = f"{path.name} line {n}"
+        if (r["unitid"], r["college"], r["program"]) not in known:
+            problems.append(f"{where}: {r['college']!r} {r['program']!r} is not on the worklist (were the first columns edited?)")
+        problems += check_problems(r, where)
+        if r not in old and r not in new:
+            new.append(r)
+    if problems:
+        raise SystemExit("\n".join(["nothing recorded:"] + problems))
+    with CHECKS.open("a" if old else "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, CHECK_COLS)
+        if not old:
+            w.writeheader()
+        w.writerows(new)
+    print(f"recorded {len(new)} new check(s) in {CHECKS}")
+
+
 def check():
     problems = []
     D = read_embedded()
@@ -188,6 +313,10 @@ def check():
     if D["ipeds"] != ipeds_rows():
         problems.append(f"ipeds: the embedded rows differ from {IPEDS.relative_to(ROOT)} (run ipeds)")
 
+    if CHECKS.exists():
+        for n, r in enumerate(read_checks(CHECKS), 2):
+            problems += check_problems({k: r.get(k, "") for k in CHECK_COLS}, f"{CHECKS.name} line {n}")
+
     html = INDEX.read_text(encoding="utf-8")
     if "Content-Security-Policy" not in html or "default-src 'none'" not in html:
         problems.append("index.html: strict Content-Security-Policy meta tag missing")
@@ -217,4 +346,6 @@ if __name__ == "__main__":
     elif cmd == "ipeds": ipeds()
     elif cmd == "embed": embed()
     elif cmd == "check": sys.exit(check())
+    elif cmd == "worklist": worklist(pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else WORKLIST)
+    elif cmd == "record" and len(sys.argv) > 2: record(pathlib.Path(sys.argv[2]))
     else: raise SystemExit(__doc__)
