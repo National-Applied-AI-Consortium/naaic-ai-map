@@ -6,9 +6,7 @@ Public map answering "Who is teaching AI today?" at U.S. community colleges. Rel
 
 Some existing rows still break these rules; the cleanup is tracked in the issue tracker.
 
-- The map lists launched credentials: certificates, associate degrees, bachelor's degrees and AI tracks. A group of courses counts only when the college awards it as a credential.
-- A launch rests on an official program or credential source. Announced, approved or unconfirmed programs wait in `NEEDS-VERIFICATION.md`.
-- Every item has a `source_url` that says what the item says, and an `as_of` date.
+- What counts as a program, what proves it, and how a row is verified when AI is used: `docs/adr/0001-what-counts-on-the-map.md`. Follow it; change it only in a reviewed pull request.
 - Personal contact details stay out of the repo (`PERSONAL` in `scripts/common.py`).
 - Pages stay self-contained: fonts, images and scripts live inside the HTML. The Content-Security-Policy blocks everything else.
 
