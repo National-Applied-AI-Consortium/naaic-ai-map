@@ -17,6 +17,17 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
   or first term, never a launch announcement; grants come from the NSF Award Search and funders' own award pages.
   Data sources drops press-release announcements. Follows ADR 0001
   (National-Applied-AI-Consortium/naaic-ai-map-planning#37).
+- Data: 28 grants and 11 partnership lines are off the map until an official source confirms them
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37). Each cited only a college news story, a press release or
+  a news site, which ADR 0001 section 4 no longer accepts. They are listed in `NEEDS-VERIFICATION.md` for a checker.
+  The Grants tab goes from 51 to 23 grants, the feed from 51 to 23 items, and partnership lines from 35 to 24. 18
+  institutions that had nothing else on the map left it with them. The Brunswick and Wayne line stays, now citing
+  Brunswick's Instructional Service Agreement. Programs are unchanged: 177 colleges, 274 programs.
+- Data: four partnership lines and one grant no longer cite Miami Dade College press releases
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37). The two CUE-P lines cite NSF award 2433939, whose
+  abstract names the three partner colleges. The two consortium lines cite naaic.ai/about ("Led by Miami Dade
+  College, Houston City College and Maricopa Community Colleges"), and their text now says just that. The $324,326
+  supplement cites NSF award 2350120, where it is the difference between obligated and estimated funds.
 - Data: three programs now cite an official college page instead of a press release, per the rule that press
   releases are never evidence (ADR 0001, section 4; National-Applied-AI-Consortium/naaic-ai-map-planning#37). Santa
   Ana College's AI for Business AS cites the 2026-27 catalog (program code SAC.BAAI.AS). Harper College's AI and
