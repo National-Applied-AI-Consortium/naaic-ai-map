@@ -12,6 +12,12 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Data: three programs now cite an official college page instead of a press release, per the rule that press
+  releases are never evidence (ADR 0001, section 4; National-Applied-AI-Consortium/naaic-ai-map-planning#37). Santa
+  Ana College's AI for Business AS cites the 2026-27 catalog (program code SAC.BAAI.AS). Harper College's AI and
+  Cloud Computing AAS and its Computer Vision/Deep Learning Specialist certificate (renamed to the college's title)
+  cite Harper's program pages. All three stay on the map; counts are unchanged. Their start years still rest on
+  launch news and are part of the same cleanup.
 - Map page: the timeline is tabled for now. The play button, year slider and year ticks are gone, and the map
   always shows today's view. The new-in-year ring, which only worked with the slider, never went live and is removed
   with it (National-Applied-AI-Consortium/naaic-ai-map-planning#34, #8). The growth table is unchanged.
