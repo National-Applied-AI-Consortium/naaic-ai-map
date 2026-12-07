@@ -12,6 +12,11 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- About: "What counts as a program" adds the credit rule (noncredit certificates and graduate programs do not count)
+  and says a press release or news story is not enough. Method: launch years come only from a first catalog listing
+  or first term, never a launch announcement; grants come from the NSF Award Search and funders' own award pages.
+  Data sources drops press-release announcements. Follows ADR 0001
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37).
 - Data: 28 grants and 11 partnership lines are off the map until an official source confirms them
   (National-Applied-AI-Consortium/naaic-ai-map-planning#37). Each cited only a college news story, a press release or
   a news site, which ADR 0001 section 4 no longer accepts. They are listed in `NEEDS-VERIFICATION.md` for a checker.
