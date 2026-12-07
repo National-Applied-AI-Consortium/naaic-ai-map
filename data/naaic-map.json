@@ -7203,9 +7203,9 @@
    "program": "NAAIC National AI Dual Credit Pathways Playbook (supplement)",
    "award_date": "2026-08-13",
    "purpose": "Playbook for AI dual-enrollment pathways between CCs and K-12.",
-   "nsf_id": "",
-   "source_url": "https://www.naaic.ai/all-news?6dd249b9_page=1",
-   "as_of": "2026-10-08"
+   "nsf_id": "2350120",
+   "source_url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2350120",
+   "as_of": "2026-12-07"
   },
   {
    "id": "r-2555705",
@@ -7690,16 +7690,16 @@
    "b": "135717",
    "items": [
     {
-     "desc": "NAAIC founding partner (Maricopa joined NAAIC in 2024).",
+     "desc": "NAAIC is led by Miami Dade College, Houston City College and Maricopa Community Colleges.",
      "type": "consortium",
-     "source_url": "https://news.mdc.edu/pressrelease/miami-dade-college-receives-2-8-million-from-national-science-foundation-to-advance-ai-education-and-workforce-development",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.naaic.ai/about",
+     "as_of": "2026-12-07"
     },
     {
      "desc": "NSF CUE-P AI Entry Pathways project (MDC with HCC and Maricopa).",
      "type": "school-school",
-     "source_url": "https://news.mdc.edu/pressrelease/miami-dade-college-receives-2-million-grant-from-national-science-foundation-to-advance-artificial-intelligence-education",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2433939",
+     "as_of": "2026-12-07"
     }
    ]
   },
@@ -7756,16 +7756,16 @@
    "b": "225423",
    "items": [
     {
-     "desc": "NSF ATE-funded National Applied AI Consortium (NAAIC): MDC lead, HCC founding partner.",
+     "desc": "NAAIC is led by Miami Dade College, Houston City College and Maricopa Community Colleges.",
      "type": "consortium",
-     "source_url": "https://news.mdc.edu/pressrelease/miami-dade-college-receives-2-8-million-from-national-science-foundation-to-advance-ai-education-and-workforce-development",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.naaic.ai/about",
+     "as_of": "2026-12-07"
     },
     {
      "desc": "NSF CUE-P AI Entry Pathways project (MDC with HCC and Maricopa), start Jan 2025.",
      "type": "school-school",
-     "source_url": "https://news.mdc.edu/pressrelease/miami-dade-college-receives-2-million-grant-from-national-science-foundation-to-advance-artificial-intelligence-education",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2433939",
+     "as_of": "2026-12-07"
     }
    ]
   },

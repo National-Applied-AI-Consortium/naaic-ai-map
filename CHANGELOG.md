@@ -12,6 +12,11 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Data: four partnership lines and one grant no longer cite Miami Dade College press releases
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37). The two CUE-P lines cite NSF award 2433939, whose
+  abstract names the three partner colleges. The two consortium lines cite naaic.ai/about ("Led by Miami Dade
+  College, Houston City College and Maricopa Community Colleges"), and their text now says just that. The $324,326
+  supplement cites NSF award 2350120, where it is the difference between obligated and estimated funds.
 - Data: three programs now cite an official college page instead of a press release, per the rule that press
   releases are never evidence (ADR 0001, section 4; National-Applied-AI-Consortium/naaic-ai-map-planning#37). Santa
   Ana College's AI for Business AS cites the 2026-27 catalog (program code SAC.BAAI.AS). Harper College's AI and
