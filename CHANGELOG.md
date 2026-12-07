@@ -103,6 +103,8 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
   caught the pointer, so a state full of dots, such as Florida, could not be zoomed.
 - Map: stronger fills for the hovered state and the zoomed state, and the other states fade while zoomed. The zoomed
   state's college list is grouped by highest credential.
+- Repo: a manual GitHub Pages deploy workflow (`.github/workflows/pages.yml`). It changes nothing live until a
+  maintainer runs it.
 
 ## Nov 11, 2026
 
