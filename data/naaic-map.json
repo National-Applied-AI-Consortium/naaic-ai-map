@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "window": "2024-01-01",
  "inst": [
   {
@@ -821,8 +821,8 @@
      "award": "AAS/AS (associate)",
      "award_detail": "AS",
      "status": "offered",
-     "source_url": "https://sac.edu/pio/press_release/250722_sac_introduces_ai_for_business_degree",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_10_13_26.pdf#page=103",
+     "as_of": "2026-12-07"
     },
     {
      "name": "Artificial Intelligence, Certificate of Achievement",
@@ -2147,8 +2147,8 @@
      "award": "AAS/AS (associate)",
      "award_detail": "AAS",
      "status": "offered",
-     "source_url": "https://www.harpercollege.edu/about/news/archives/2025/artificial-intelligence-associate-degree.php",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.harpercollege.edu/academics/business/ai-cloud-computing/ai-cloudcomputing-degree.php",
+     "as_of": "2026-12-07"
     },
     {
      "name": "AI Strategist",
@@ -2159,12 +2159,12 @@
      "as_of": "2026-10-08"
     },
     {
-     "name": "Computer Vision and Deep Learning Specialist",
+     "name": "Computer Vision/Deep Learning Specialist",
      "award": "Certificate",
      "award_detail": "Certificate",
      "status": "offered",
-     "source_url": "https://www.harpercollege.edu/about/news/archives/2026/ai-certificate-programs.php",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.harpercollege.edu/academics/business/ai-cloud-computing/deep-learning-certificate.php",
+     "as_of": "2026-12-07"
     }
    ],
    "grants": [],
@@ -9293,7 +9293,7 @@
    "award": "AS",
    "fy": 2025,
    "fy_src": "https://sac.edu/pio/press_release/250722_sac_introduces_ai_for_business_degree",
-   "src": "https://sac.edu/pio/press_release/250722_sac_introduces_ai_for_business_degree",
+   "src": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_10_13_26.pdf#page=103",
    "as_of": "2026-10-08",
    "conf": "high",
    "method": "launch_news"
@@ -9306,7 +9306,7 @@
    "award": "AAS",
    "fy": 2025,
    "fy_src": "https://www.harpercollege.edu/about/news/archives/2025/artificial-intelligence-associate-degree.php",
-   "src": "https://www.harpercollege.edu/about/news/archives/2025/artificial-intelligence-associate-degree.php",
+   "src": "https://www.harpercollege.edu/academics/business/ai-cloud-computing/ai-cloudcomputing-degree.php",
    "as_of": "2026-10-08",
    "conf": "high",
    "method": "launch_news"
@@ -9328,11 +9328,11 @@
    "unitid": "149842",
    "inst": "William Rainey Harper College",
    "state": "IL",
-   "name": "Computer Vision and Deep Learning Specialist",
+   "name": "Computer Vision/Deep Learning Specialist",
    "award": "Certificate",
    "fy": 2026,
    "fy_src": "https://www.harpercollege.edu/about/news/archives/2026/ai-certificate-programs.php",
-   "src": "https://www.harpercollege.edu/about/news/archives/2026/ai-certificate-programs.php",
+   "src": "https://www.harpercollege.edu/academics/business/ai-cloud-computing/deep-learning-certificate.php",
    "as_of": "2026-10-08",
    "conf": "high",
    "method": "launch_news"
