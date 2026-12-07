@@ -12,6 +12,12 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Data: 28 grants and 11 partnership lines are off the map until an official source confirms them
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37). Each cited only a college news story, a press release or
+  a news site, which ADR 0001 section 4 no longer accepts. They are listed in `NEEDS-VERIFICATION.md` for a checker.
+  The Grants tab goes from 51 to 23 grants, the feed from 51 to 23 items, and partnership lines from 35 to 24. 18
+  institutions that had nothing else on the map left it with them. The Brunswick and Wayne line stays, now citing
+  Brunswick's Instructional Service Agreement. Programs are unchanged: 177 colleges, 274 programs.
 - Data: four partnership lines and one grant no longer cite Miami Dade College press releases
   (National-Applied-AI-Consortium/naaic-ai-map-planning#37). The two CUE-P lines cite NSF award 2433939, whose
   abstract names the three partner colleges. The two consortium lines cite naaic.ai/about ("Led by Miami Dade
