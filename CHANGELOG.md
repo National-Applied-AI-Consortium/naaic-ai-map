@@ -8,10 +8,74 @@ build folder:
 cd site && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
 ```
 
-The `site/` folder in this repo is build 8c4e8669, which is the live build.
+The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Map page: the timeline is tabled for now. The play button, year slider and year ticks are gone, and the map
+  always shows today's view. The new-in-year ring, which only worked with the slider, never went live and is removed
+  with it (National-Applied-AI-Consortium/naaic-ai-map-planning#34, #8). The growth table is unchanged.
+- Map page: the college list no longer labels programs "start year not found". A program with no sourced start
+  year shows no year. The counter drops the matching count.
+- Repo: `docs/adr/0001-what-counts-on-the-map.md` records what counts as a program, what proves it, and how a row
+  is verified when AI is used. `AGENTS.md` points to it (National-Applied-AI-Consortium/naaic-ai-map-planning#2).
+- About: opens with the question the map answers, "Who is teaching AI today?", and what it offers faculty and
+  government and industry leaders. A new "What counts as a program" section publishes the inclusion rules: AI
+  credentials a college awards, launched and shown by an official college source, each with a source link and a
+  checked date. The Method text now matches how launch years work (programs with no sourced year stay on the map;
+  the old text said they were left off) and how dot color works while a credential
+  filter is on. The page title and description lead with the same question
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#10).
+- Repo: `scripts/site_data.py worklist` exports a verification worklist, a CSV with one row per program on the map
+  and per program row in `NEEDS-VERIFICATION.md`, for someone without repo access to check. `site_data.py record`
+  brings the filled-in results back into `data/verification-checks.csv` (outcome, method and date of each check, no
+  personal contact details), and `check` validates that file (National-Applied-AI-Consortium/naaic-ai-map-planning#5).
+  The live map doesn't change.
+
+## Dec 1, 2026
+
+### a93c7d7b: 9 programs from the Nov 28 check, UA Hope-Texarkana, Hennepin catalog names, one-row chips on phones (current)
+
+- Map: University of Arkansas Hope-Texarkana joins the map with its AI Certificate of Proficiency (12 credits,
+  2026-27 catalog). It is a stackable certificate inside the Cybersecurity AAS, with its own state award code, so it
+  counts like NorthWest Arkansas's Certificate of Proficiency. The map now shows **177 colleges and 274 programs**,
+  and the note under the growth table counts 211 programs with no sourced launch year.
+- `NEEDS-VERIFICATION.md`: Nash and Wilson move to "Left off the map by decision". They offer Wayne's AI Engineer AAS,
+  which Wayne awards, so they stay partnership lines.
+- Map: 9 programs join the map after a Nov 28, 2026 check of official catalog and program pages
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#33). 5 colleges join the map: Long Beach City College and
+  Southeast Community College (new), and Mississippi Gulf Coast, UCNJ Union College and Central Georgia Technical
+  College (already shown for a partnership or a grant). Northwest Vista, Daytona State (2) and West Los Angeles gain a
+  program. The map now shows **176 colleges and 273 programs**, and the note under the growth table counts 210
+  programs with no sourced launch year. 3 rows stay in `NEEDS-VERIFICATION.md` for lack of an official page, and
+  Black River Technical College's certificate stays off because it is noncredit.
+- Map: Hennepin Technical College's AAS and certificate take their 2026-27 catalog names, "Artificial Intelligence
+  Associate of Applied Science" and "Artificial Intelligence Occupational Certificate". All 3 Hennepin programs,
+  including the Diploma, now link to their own catalog pages.
+- Growth table: Tallahassee State College's AI Practitioner row is dated Nov 13, 2026, the check that updated its link.
+- Map page: on screens narrower than 600px, the credential filter chips use short labels ("All", "Certificate",
+  "Associate", "Bachelor's") on one row, so they no longer push south Florida below the first screen. Below about
+  340px the row scrolls sideways. "Updated" moves to Nov 30, 2026.
+
+## Nov 18, 2026 (2)
+
+### 5b52939c: Hillsborough, Hennepin, UH Maui, Houston, Bristol and St. Petersburg fixes
+
+- Map: Hillsborough Community College is renamed Hillsborough College, its current name, and its program links to the
+  college's new site (hcfl.edu). Tallahassee State College's AI Practitioner certificate links to the 2026-27 catalog.
+  Hennepin Technical College's 3 programs, all named "Artificial Intelligence", are now named by award: AAS, Diploma
+  and Certificate.
+- Map page: "Updated" moves to Nov 18, 2026.
+- Map: University of Hawaiʻi Maui College leaves the map. Its ABIT BAS is real, but the program page lists AI/Machine
+  Learning only as an interest, not as a focus area the college awards. The map now shows **171 colleges and 264
+  programs**, and the note under the growth table counts 201 programs with no sourced launch year.
+- Map: Houston City College's noncredit "AI Essentials" is removed, because the map lists credit credentials only.
+- Map: Bristol Community College's associate degree is renamed "Artificial Intelligence, AAS" (was "Applied Artificial
+  Intelligence"), and St Petersburg College is now "St. Petersburg College", in the map, Grants tab and RSS feed.
+
+## Nov 18, 2026
+
+### d579118d: 121 programs back or added, 67 new colleges, state-level hover and zoom, new heading
 - Map: 19 of the 26 programs hidden since build 58c81b71 for an unconfirmed launch year are back, after a Nov 13, 2026
   check of each program page. 11 colleges return to the map, and 6 colleges already on it gain a program. The map now
   shows **105 colleges and 164 programs** (was 94 and 145). The restored programs show no launch year, so the note
@@ -44,7 +108,7 @@ The `site/` folder in this repo is build 8c4e8669, which is the live build.
 
 ## Nov 11, 2026
 
-### 8c4e8669: Atlantic Cape and NWACC program names (current)
+### 8c4e8669: Atlantic Cape and NWACC program names
 - Map: 2 programs are renamed to match their sources. Atlantic Cape's is now "Computer Programming AAS, Artificial
   Intelligence & Machine Learning Option" (was "Associate Degree in Applied Science, Artificial Intelligence and Machine
   Learning"), in the map and the growth table. NorthWest Arkansas's is now "Certificate of Proficiency in Artificial

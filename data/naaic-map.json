@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-16",
+ "updated": "2026-11-30",
  "window": "2024-01-01",
  "inst": [
   {
@@ -190,6 +190,31 @@
    "xy": [
     608.7,
     365.7
+   ]
+  },
+  {
+   "id": "107725",
+   "name": "University of Arkansas Hope-Texarkana",
+   "type": "Community/technical college",
+   "city": "Hope",
+   "state": "AR",
+   "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
+   "programs": [
+    {
+     "name": "AI, Certificate of Proficiency",
+     "award": "Certificate",
+     "award_detail": "Certificate of Proficiency",
+     "status": "offered",
+     "source_url": "https://uaht.edu/academics/degree_plans/26-27%20AAS%20Cybersecurity%20Degree%20Plan.pdf#page=3",
+     "as_of": "2026-11-30"
+    }
+   ],
+   "grants": [],
+   "partners": [],
+   "kind": "prog",
+   "xy": [
+    543.1,
+    420.3
    ]
   },
   {
@@ -583,6 +608,31 @@
    ]
   },
   {
+   "id": "117645",
+   "name": "Long Beach City College",
+   "type": "Community/technical college",
+   "city": "Long Beach",
+   "state": "CA",
+   "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
+   "programs": [
+    {
+     "name": "AI Literacy, Certificate of Accomplishment",
+     "award": "Certificate",
+     "award_detail": "Certificate of Accomplishment",
+     "status": "offered",
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/computer-technology/ai-literacy-certificate-accomplishment/",
+     "as_of": "2026-11-28"
+    }
+   ],
+   "grants": [],
+   "partners": [],
+   "kind": "prog",
+   "xy": [
+    87.6,
+    368.4
+   ]
+  },
+  {
    "id": "118718",
    "name": "Merced College",
    "type": "Community/technical college",
@@ -942,6 +992,14 @@
      "status": "offered",
      "source_url": "https://programmap.wlac.edu/program/data-analytics",
      "as_of": "2026-11-13"
+    },
+    {
+     "name": "Artificial Intelligence, Data Science, and Machine Learning, Certificate of Achievement",
+     "award": "Certificate",
+     "award_detail": "Certificate of Achievement",
+     "status": "offered",
+     "source_url": "https://www.wlac.edu/academics/pathways/csat/csa-div",
+     "as_of": "2026-11-28"
     }
    ],
    "grants": [],
@@ -1143,6 +1201,22 @@
      "status": "offered",
      "source_url": "https://www.daytonastate.edu/academic-departments/college-of-business-engineering-and-technology/school-of-computer-science/applied-ai-data.html",
      "as_of": "2026-10-08"
+    },
+    {
+     "name": "Artificial Intelligence and Data Analytics, ATC",
+     "award": "Certificate",
+     "award_detail": "ATC",
+     "status": "offered",
+     "source_url": "https://daytonastate.smartcatalogiq.com/en/2026-2027/college-catalog/program-guides/advanced-technical-certificate/artificial-intelligence-and-data-analytics-advanced-technical-certificate",
+     "as_of": "2026-11-28"
+    },
+    {
+     "name": "Artificial Intelligence Awareness, A.S. Certificate",
+     "award": "Certificate",
+     "award_detail": "College Credit Certificate",
+     "status": "offered",
+     "source_url": "https://daytonastate.smartcatalogiq.com/en/2026-2027/college-catalog/program-guides/a-s-certificate/artifical-intelligence-awareness-a-s-certificate",
+     "as_of": "2026-11-28"
     }
    ],
    "grants": [],
@@ -1200,7 +1274,7 @@
   },
   {
    "id": "134495",
-   "name": "Hillsborough Community College",
+   "name": "Hillsborough College",
    "type": "Community/technical college",
    "city": "Tampa",
    "state": "FL",
@@ -1211,8 +1285,8 @@
      "award": "AAS/AS (associate)",
      "award_detail": "AS",
      "status": "offered",
-     "source_url": "https://www.hccfl.edu/academics/subjects/information-technology/artificial-intelligence",
-     "as_of": "2026-10-08"
+     "source_url": "https://www.hcfl.edu/academics/subjects/information-technology/artificial-intelligence",
+     "as_of": "2026-11-17"
     }
    ],
    "grants": [],
@@ -1572,7 +1646,7 @@
   },
   {
    "id": "137078",
-   "name": "St Petersburg College",
+   "name": "St. Petersburg College",
    "type": "Community college (bacc-granting)",
    "city": "St. Petersburg",
    "state": "FL",
@@ -1661,8 +1735,8 @@
      "award": "Certificate",
      "award_detail": "Career Certificate",
      "status": "offered",
-     "source_url": "https://catalog.tsc.fl.edu/preview_program.php?catoid=23&poid=2652",
-     "as_of": "2026-10-08"
+     "source_url": "https://catalog.tsc.fl.edu/preview_program.php?catoid=24&poid=2783",
+     "as_of": "2026-11-13"
     }
    ],
    "grants": [],
@@ -1816,31 +1890,6 @@
    "xy": [
     724.6,
     390.5
-   ]
-  },
-  {
-   "id": "141839",
-   "name": "University of Hawaiʻi Maui College",
-   "type": "Community college (bacc-granting)",
-   "city": "Kahului",
-   "state": "HI",
-   "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
-   "programs": [
-    {
-     "name": "Applied Business and Information Technology (ABIT) BAS, AI/Machine Learning Focus Area",
-     "award": "BAS/Bachelor's",
-     "award_detail": "BAS (AI focus area)",
-     "status": "offered",
-     "source_url": "https://maui.hawaii.edu/programs/abit",
-     "as_of": "2026-11-13"
-    }
-   ],
-   "grants": [],
-   "partners": [],
-   "kind": "prog",
-   "xy": [
-    296.4,
-    558.6
    ]
   },
   {
@@ -2395,12 +2444,12 @@
    "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
    "programs": [
     {
-     "name": "Applied Artificial Intelligence",
+     "name": "Artificial Intelligence, AAS",
      "award": "AAS/AS (associate)",
      "award_detail": "AAS",
      "status": "offered",
      "source_url": "https://www.bristolcc.edu/learnatbristol/degreescertificatesandclasses/computerscience/artificialintelligence.html",
-     "as_of": "2026-11-13"
+     "as_of": "2026-11-18"
     },
     {
      "name": "Artificial Intelligence Practitioner Certificate",
@@ -2713,28 +2762,28 @@
    "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
    "programs": [
     {
-     "name": "Artificial Intelligence",
+     "name": "Artificial Intelligence Associate of Applied Science",
      "award": "AAS/AS (associate)",
      "award_detail": "AAS",
      "status": "offered",
-     "source_url": "https://hennepintech.edu/program/artificial-intelligence/",
-     "as_of": "2026-10-08"
+     "source_url": "https://hennepintech.smartcatalogiq.com/en/2026-2027/catalog/degrees-programs/information-technology-cyber-defense/artificial-intelligence/artificial-intelligence-aas",
+     "as_of": "2026-11-30"
     },
     {
-     "name": "Artificial Intelligence",
+     "name": "Artificial Intelligence Diploma",
      "award": "Certificate",
      "award_detail": "Diploma",
      "status": "offered",
-     "source_url": "https://hennepintech.edu/program/artificial-intelligence/",
-     "as_of": "2026-10-08"
+     "source_url": "https://hennepintech.smartcatalogiq.com/en/2026-2027/catalog/degrees-programs/information-technology-cyber-defense/artificial-intelligence/artificial-intelligence-diploma",
+     "as_of": "2026-11-30"
     },
     {
-     "name": "Artificial Intelligence",
+     "name": "Artificial Intelligence Occupational Certificate",
      "award": "Certificate",
      "award_detail": "Certificate",
      "status": "offered",
-     "source_url": "https://hennepintech.edu/program/artificial-intelligence/",
-     "as_of": "2026-10-08"
+     "source_url": "https://hennepintech.smartcatalogiq.com/en/2026-2027/catalog/degrees-programs/information-technology-cyber-defense/artificial-intelligence/artificial-intelligence-occupational-certificate",
+     "as_of": "2026-11-30"
     }
    ],
    "grants": [],
@@ -2802,7 +2851,16 @@
    "city": "Perkinston",
    "state": "MS",
    "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
-   "programs": [],
+   "programs": [
+    {
+     "name": "Artificial Intelligence and Data Technology",
+     "award": "AAS/AS (associate)",
+     "award_detail": "AAS",
+     "status": "offered",
+     "source_url": "https://catalog.mgccc.edu/preview_program.php?catoid=34&poid=6442",
+     "as_of": "2026-11-28"
+    }
+   ],
    "grants": [],
    "partners": [
     {
@@ -2814,7 +2872,7 @@
      "unitid": null
     }
    ],
-   "kind": "ep",
+   "kind": "prog",
    "xy": [
     631.2,
     481.3
@@ -2861,6 +2919,31 @@
    "xy": [
     498.7,
     245.3
+   ]
+  },
+  {
+   "id": "181640",
+   "name": "Southeast Community College",
+   "type": "Community/technical college",
+   "city": "Lincoln",
+   "state": "NE",
+   "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
+   "programs": [
+    {
+     "name": "Artificial Intelligence for Professionals, Certificate",
+     "award": "Certificate",
+     "award_detail": "Certificate",
+     "status": "offered",
+     "source_url": "https://catalog.southeast.edu/preview_program.php?catoid=22&poid=3922",
+     "as_of": "2026-11-28"
+    }
+   ],
+   "grants": [],
+   "partners": [],
+   "kind": "prog",
+   "xy": [
+    487.8,
+    256.5
    ]
   },
   {
@@ -3091,10 +3174,19 @@
    "city": "Cranford",
    "state": "NJ",
    "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
-   "programs": [],
+   "programs": [
+    {
+     "name": "Artificial Intelligence, A.S.",
+     "award": "AAS/AS (associate)",
+     "award_detail": "AS (Computer Science option)",
+     "status": "offered",
+     "source_url": "http://onlinecatalog.ucc.edu/preview_program.php?catoid=13&poid=1810",
+     "as_of": "2026-11-28"
+    }
+   ],
    "grants": [],
    "partners": [],
-   "kind": "ep",
+   "kind": "prog",
    "xy": [
     864.7,
     217.9
@@ -5186,14 +5278,6 @@
      "status": "offered",
      "source_url": "https://catalog.hccs.edu/preview_program.php?catoid=26&poid=11940",
      "as_of": "2026-10-08"
-    },
-    {
-     "name": "AI Essentials",
-     "award": "Certificate",
-     "award_detail": "Noncredit certificate (CE)",
-     "status": "offered",
-     "source_url": "https://www.hccs.edu/programs--courses/explore-all-programs/ai-essentials/",
-     "as_of": "2026-10-08"
     }
    ],
    "grants": [],
@@ -6599,6 +6683,14 @@
      "status": "offered",
      "source_url": "https://www.alamo.edu/nvc/academics/programs/comp-sci-tech/data-science-and-ai/",
      "as_of": "2026-11-13"
+    },
+    {
+     "name": "Data Science and Artificial Intelligence A.A.S.",
+     "award": "AAS/AS (associate)",
+     "award_detail": "AAS",
+     "status": "offered",
+     "source_url": "https://mynvccatalog.alamo.edu/preview_program.php?catoid=295&poid=56781",
+     "as_of": "2026-11-28"
     }
    ],
    "grants": [
@@ -6808,12 +6900,21 @@
    "city": "Warner Robins",
    "state": "GA",
    "geo_source": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
-   "programs": [],
+   "programs": [
+    {
+     "name": "Generative AI: Principles & Practice (GAP1)",
+     "award": "Certificate",
+     "award_detail": "Technical Certificate of Credit (TCC)",
+     "status": "offered",
+     "source_url": "https://www.centralgatech.edu/wp-content/uploads/pdfs/catalog/catalog.pdf#page=167",
+     "as_of": "2026-11-28"
+    }
+   ],
    "grants": [
     "r-19"
    ],
    "partners": [],
-   "kind": "grant",
+   "kind": "prog",
    "xy": [
     731.9,
     430.7
@@ -6927,7 +7028,7 @@
   {
    "id": "r-0",
    "unitid": "137078",
-   "recipient": "St Petersburg College",
+   "recipient": "St. Petersburg College",
    "state": "FL",
    "amount": 2900000,
    "funder": "Title III Strengthening Institutions Program (U.S. Department of Education, administered by U.S. Department of Labor)",
@@ -8483,46 +8584,46 @@
    "year": 2020,
    "us": 2,
    "tx": 1,
-   "unknown": "203"
+   "unknown": "211"
   },
   {
    "year": 2021,
    "us": 3,
    "tx": 1,
-   "unknown": "203"
+   "unknown": "211"
   },
   {
    "year": 2022,
    "us": 4,
    "tx": 1,
-   "unknown": "203"
+   "unknown": "211"
   },
   {
    "year": 2023,
    "us": 10,
    "tx": 2,
-   "unknown": "203"
+   "unknown": "211"
   },
   {
    "year": 2024,
    "us": 22,
    "tx": 2,
-   "unknown": "203"
+   "unknown": "211"
   },
   {
    "year": 2025,
    "us": 36,
    "tx": 6,
-   "unknown": "203"
+   "unknown": "211"
   },
   {
    "year": 2026,
    "us": 65,
    "tx": 17,
-   "unknown": "203"
+   "unknown": "211"
   }
  ],
- "growth_unknown_us": "203",
+ "growth_unknown_us": "211",
  "growth_progs": [
   {
    "unitid": "225423",
@@ -9062,8 +9163,8 @@
    "award": "Career Certificate",
    "fy": 2025,
    "fy_src": "https://catalog.tsc.fl.edu/preview_program.php?catoid=23&poid=2652",
-   "src": "https://catalog.tsc.fl.edu/preview_program.php?catoid=23&poid=2652",
-   "as_of": "2026-10-08",
+   "src": "https://catalog.tsc.fl.edu/preview_program.php?catoid=24&poid=2783",
+   "as_of": "2026-11-13",
    "conf": "high",
    "method": "catalog_first_listed"
   },

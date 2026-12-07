@@ -160,16 +160,6 @@ test("the detail view's matches are that college's matching programs at that yea
   assert.deepEqual(p.matching("tb", 2026, "certOnly"), []);
 });
 
-test("the unconfirmed-year count follows the filter", () => {
-  const p = page();
-  assert.equal(p.run(`cred="tc";undatedC(C.undated)`), true);
-  assert.equal(p.run(`cred="tc";undatedC(C.bachAndUndatedCert)`), true);
-  assert.equal(p.run(`cred="tb";undatedC(C.bachAndUndatedCert)`), false);
-  assert.equal(p.run(`cred="ta";undatedC(C.undated)`), false);
-  assert.equal(p.run(`cred=null;undatedC(C.undated)`), true);
-  assert.equal(p.run(`cred=null;undatedC(C.bachAndUndatedCert)`), false);
-});
-
 test("need-confirmation follows the matching program", () => {
   const { run } = page([college("c", assoc("Degree"), cert("Sure cert"))], [
     { unitid: "c", name: "Degree", fy: 2021, conf: "medium" },
@@ -192,3 +182,4 @@ test("the filter picks up a new credential type from one new table row (naaic-ai
   assert.equal(p.run(`TY(C.tracked)`), "tt");
   assert.deepEqual(p.types(), ["tc", "tt", "ta", "tb"]);
 });
+
