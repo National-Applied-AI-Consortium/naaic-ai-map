@@ -35,8 +35,8 @@ as a credit credential.
   College's Artificial Intelligence Engineer AAS (A25710) to their students. Nash lists it in its 2026-27 catalog
   (https://www.nashcc.edu/wp-content/uploads/NCC-Catalog-2026-2027-FINAL4.pdf#page=286) and Wilson has a program page
   (https://www.wilsoncc.edu/programs/artificial-intelligence/), but Wayne awards the degree. The map counts a program
-  once, at the college that awards it, so Wayne has the dot and Nash and Wilson stay the other ends of partnership
-  lines, like Wayne's other partner colleges.
+  once, at the college that awards it, so Wayne has the dot. Their partnership lines with Wayne came off on Dec 7, 2026, because they cited
+  only Wayne news stories; they are listed under "Partnership lines taken off" below.
 - **Bridgerland Technical College**, Logan, UT, is a less-than-2-year technical college. It is kept off the map by
   decision, not because its evidence is weak. It is still named in one public news item: the EDC "AI Across
   Careers" item on the News page (`site/news/index.html`) lists it among the five partner colleges, because EDC's
@@ -52,7 +52,7 @@ Checked Nov 4, 2026 (`naaic-ai-map-planning#1`). These programs were on the map 
 | Casper College, Casper, WY | Artificial Intelligence Certificate | Launching fall 2027 | Starts in the fall 2027 semester. | https://caspercollege.edu/news/2026/10/artificial-intelligence-certificate/ |
 | El Camino Community College District, Torrance, CA | AI Practitioner Certificate of Achievement | Approved | A NAAIC post says it was developed and approved, with no start term. No college source found yet. | https://www.naaic.ai/post/from-mentorship-to-momentum-a-look-at-naaics-2025-2026-institutional-mentorship-program |
 
-County College of Morris stays in the Grants tab. El Camino stays as the other end of a partnership line.
+El Camino stays as the other end of a partnership line. County College of Morris's grant came off on Dec 7, 2026; see "Grants taken off" below.
 
 ## Announced, never on the map (1)
 
@@ -62,7 +62,64 @@ Checked Nov 5, 2026. This program stays off the map until a catalog entry or app
 |---|---|---|---|
 | Moorpark College, Moorpark, CA | Applied Artificial Intelligence certificate | A $3,000,000 grant "will fund" the certificate. No start term, units or award type. Not in the 2026-27 catalog's program list. | https://www.moorparkcollege.edu/news/3-million-federal-grant-brings-applied-ai-training-moorpark-college-students |
 
-Moorpark College stays in the Grants tab.
+Moorpark College's grant came off on Dec 7, 2026; see "Grants taken off" below.
+
+## Grants taken off until a funder source confirms them (28)
+
+Taken off Dec 7, 2026 (`naaic-ai-map-planning#37`). Each cited only a college news story, a press release or a news
+site. ADR 0001 section 4 says a grant needs the funder's own award record or page, such as the NSF Award Search, an
+Education or Labor Department grantee list, or a state agency's award list. These grants are likely real; they wait
+for that source. A college with no other grant, program or partnership line left the map with its grant.
+
+| # | Recipient | Funder (as the source reports it) | Amount | Award date | Current source |
+|---|---|---|---|---|---|
+| 1 | Rockland Community College, NY | Title III Strengthening Institutions Program (U.S. Department of Education, administered by U.S. Department of Labor) | $3,000,000 | 2026-10-22 | https://sunyrockland.edu/2026/10/22/rockland-community-college-awarded-3-million-federal-grant-to-advance-artificial-intelligence-and-student-success/ |
+| 2 | Moorpark College, CA | Title III Strengthening Institutions Program (U.S. Department of Education, administered by U.S. Department of Labor) | $3,000,000 | 2026-10-22 | https://www.moorparkcollege.edu/news/3-million-federal-grant-brings-applied-ai-training-moorpark-college-students |
+| 3 | Santa Fe College, FL | Title III Strengthening Institutions Program (U.S. Department of Education, administered by U.S. Department of Labor) | $3,000,000 | 2026-10-19 | https://www.sfcollege.edu/news/3-million-federal-grant-to-advance-A1-education-at-santa-fe-college.html |
+| 4 | Norco College, CA | Title III Strengthening Institutions Program (U.S. Department of Education, administered by U.S. Department of Labor) | $2,995,954 | 2026-10-19 | https://www.norcocollege.edu/news/nc-human-centered-ai-grant.html |
+| 5 | St. Petersburg College, FL | Title III Strengthening Institutions Program (U.S. Department of Education, administered by U.S. Department of Labor) | $2,900,000 | 2026-10-06 | https://stpetecatalyst.com/zaps/spc-awarded-2-9-million-grant-to-advance-technology-education/ |
+| 6 | Snow College, UT | Federal grant (program not named in release) | $3,000,000 | 2026-10-05 | https://www.prweb.com/releases/snow-college-awarded-3-million-federal-grant-to-lead-rural-utahs-ai-future-302896915.html |
+| 7 | College of Southern Nevada, NV | Federal funding (program not named in release) | $2,998,756 | 2026-10-05 | https://news.csn.edu/csn-awarded-nearly-3-million-for-nexus-initiative/ |
+| 8 | Northwest Vista College, TX | U.S. Department of Labor (Strengthening Community Colleges Training Grants) | $10,400,000 | 2026-10-02 | https://www.alamo.edu/nvc/news/ccgrant/ |
+| 9 | Saint Louis Community College, MO | U.S. Department of Labor (Strengthening Community Colleges) | $10,800,000 | 2026-10-02 | https://stlcc.edu/insider/news/mopaact-workforce-training-grant.aspx |
+| 10 | Yavapai College, AZ | U.S. Department of Education (Title III SIP) | $2,700,000 | 2026-10-01 | https://www.yc.edu/v6/news/2026/10/yc-grant.html |
+| 11 | Stark State College, OH | Title III Strengthening Institutions Program (college release: U.S. Department of Labor) | $2,534,893 | 2026-09-24 | https://www.starkstate.edu/news/stark-state-receives-2-5-million-grant-to-leverage-ai-for-student-academic-and-career-success |
+| 12 | Del Mar College, TX | U.S. Department of Education (Title III Part A SIP) | $3,000,000 | 2026-09-16 | https://vikingnews.delmar.edu/del-mar-college-receives-3-million-federal-grant-to-strengthen-teaching-learning-and-workforce-preparation/ |
+| 13 | Austin Community College District, TX | Trellis Foundation | $875,000 | 2026-03-11 | https://students.austincc.edu/infohub/2026/03/11/acc-launches-ai-initiative-to-predict-student-needs-and-strengthen-workforce-training |
+| 14 | Dallas College, TX | U.S. Department of Education (FIPSE) | $3,300,000 | 2026-01-16 | https://www.dallascollege.edu/news/2026/fipse-grant-news-spring-2026 |
+| 15 | Columbia State Community College, TN | U.S. Department of Education (FIPSE) | $2,020,000 | 2026-01-16 | https://www.columbiastate.edu/news/details/2026/01/grant-helps-create-new-ai-division.html |
+| 16 | County College of Morris, NJ | U.S. Department of Labor via NJ Council of County Colleges | not stated | 2026-01-16 | https://www.ccm.edu/news/county-college-of-morris-awarded-ai-apprenticeship-grant-from-njccc/ |
+| 17 | Central Georgia Technical College, GA | U.S. Department of Education (FIPSE) | $3,900,000 | 2026-01-06 | https://www.centralgatech.edu/cgtc-awarded-3-9-million-grant-to-enhance-education-through-artificial-intelligence |
+| 18 | Southern West Virginia Community and Technical College, WV | U.S. Department of Education (FIPSE) | $1,840,000 | 2026-01-06 | https://www.ccdaily.com/2026/01/new-fispe-awards-to-community-colleges/ |
+| 19 | Cochise County Community College District, AZ | U.S. Department of Education (FIPSE) | $1,880,000 | 2026-01-06 | https://www.ccdaily.com/2026/01/new-fispe-awards-to-community-colleges/ |
+| 20 | Eastern West Virginia Community and Technical College, WV | West Virginia Council for Community and Technical College Education (Technical Program Development Grant) | $169,440 | 2025-08-25 | https://easternwv.edu/news/eastern-wvctc-ai-grant/ |
+| 21 | Texas State Technical College, TX | Texas Higher Education Coordinating Board (TRUE 2025-27) | $198,000 | not stated | https://www.tstc.edu/blog/2026/03/30/tstc-program-bridging-creative-design-with-the-power-of-ai |
+| 22 | McLennan Community College, TX | Texas Higher Education Coordinating Board (TRUE) | not stated | not stated | https://www.mclennan.edu/news/MCC-Seeks-Employer-input-AI.html |
+| 23 | El Paso Community College, TX | National Science Foundation (IUSE: Innovation in Two-Year College STEM Education) | $372,377 | not stated | https://www.epcc.edu/Media/Lists/News/Article.aspx?ID=1794 |
+| 24 | Harford Community College, MD | National Science Foundation (CUE-P subaward via Education Development Center) | $99,892 | not stated | https://www.harford.edu/about/get-to-know-harford/news/2024/11-nov/nsf-subaward.php |
+| 25 | Clark State College, OH | Ohio Department of Higher Education (AI Integration in Community Colleges) | $100,000 | not stated | https://www.clarkstate.edu/community/news/clark-state-earns-100-000-ai-grant/ |
+| 26 | CUNY LaGuardia Community College, NY | CUNY AI Innovation Fund | $164,181 | not stated | https://www.laguardia.edu/news/laguardia-community-college-receives-164181-in-cuny-a-i-innovation-fund-awards |
+| 27 | Northern Virginia Community College, VA | State Council of Higher Education for Virginia (SCHEV) | not stated | not stated | https://www.nvcc.edu/about/news/featured-articles/2025/AI-grant-computer-science.html |
+| 28 | Fullerton College, CA | Strengthening Institutions Program (Title III) | $3,000,000 | not stated | https://news.fullcoll.edu/fullerton-college-and-nocccd-awarded-8m-in-federal-sip-grants/ |
+
+## Partnership lines taken off until an official source confirms them (11)
+
+Taken off Dec 7, 2026 (`naaic-ai-map-planning#37`), for the same reason: each cited only a news story. A line needs
+an official source such as a signed agreement, a catalog transfer page or the funder's award record.
+
+| # | Colleges | Partnership as reported | Current source |
+|---|---|---|---|
+| 1 | Grand Valley State University and Henry Ford College | 17 articulation agreements: Henry Ford College computer science, software engineering and cybersecurity graduates transfer into GVSU College of Computing bachelor's degrees, including Artificial Intelligence. | https://www.gvsu.edu/gvnext/2026/gvsu-henry-ford-college-sign-first-transfer-agreement-with-17-options-for-in-demand-career-pathways.htm |
+| 2 | County College of Morris and Princeton University | CCM selected as one of two CCs to partner with the NJ AI Hub at Princeton and NJCCC on a DOL Registered Data Scientist AI Apprenticeship. | https://www.ccm.edu/news/county-college-of-morris-awarded-ai-apprenticeship-grant-from-njccc/ |
+| 3 | Central Piedmont Community College and Forsyth Technical Community College | Partnering to develop an AI robotics degree (reported by Spectrum News). | https://spectrumlocalnews.com/nc/charlotte/news/2026/10/02/forsyth-community-college-ai-program |
+| 4 | Johnston Community College and Wayne Community College | Instructional Service Agreement: JCC students complete WCC's online AAS AI Engineer. | https://www.waynecc.edu/news/wcc-partners-with-jcc-for-ai-degree |
+| 5 | Lenoir Community College and Wayne Community College | Instructional Service Agreement for WCC's AAS AI Engineer (WCC's fifth AI ISA). | https://www.waynecc.edu/news/wcc-to-offer-ai-program-to-lcc-students |
+| 6 | Nash Community College and Wayne Community College | WCC extends its AAS AI Engineer degree to Nash CC students (ISA). | https://www.waynecc.edu/news/wcc-extends-ai-degree-to-nash-community-college-students/ |
+| 7 | Wayne Community College and Wilson Community College | Partnership giving Wilson CC students access to WCC's AI (and biotechnology) programs. | https://www.waynecc.edu/news/wayne-wilson-community-colleges-partner-for-ai-biotechnology-programs/ |
+| 8 | Clark State College and Southern State Community College | Co-recipients of one ODHE AI Integration in Community Colleges grant ("Implementing AI Competency into College Curriculum"). | https://www.edisonohio.edu/news/edison-state-awarded-grant-ai-integration |
+| 9 | Clark State College and Edison State Community College | Co-recipients of one ODHE AI Integration in Community Colleges grant. | https://www.edisonohio.edu/news/edison-state-awarded-grant-ai-integration |
+| 10 | Brightpoint Community College and Virginia State University | SCHEV-funded AI-focused CS pathway (VSU lead; NOVA and Brightpoint partners). | https://www.nvcc.edu/about/news/featured-articles/2025/AI-grant-computer-science.html |
+| 11 | Northern Virginia Community College and Virginia State University | SCHEV-funded AI-focused CS pathway between 2-year and 4-year institutions (VSU lead; NOVA and Brightpoint partners). | https://www.nvcc.edu/about/news/featured-articles/2025/AI-grant-computer-science.html |
 
 ## How to verify a row and add it back
 
@@ -77,3 +134,13 @@ Moorpark College stays in the Grants tab.
 4. Run `python3 scripts/site_data.py growth` (updates the growth table counts and its note), then
    `python3 scripts/site_data.py embed` and `python3 scripts/site_data.py check`, and look at the map locally.
 5. Remove the row from this file.
+
+### Grants and partnership lines
+
+1. Find the funder's own record of the award (for a line, an agreement, catalog page or award record that names both
+   colleges). A college news story or press release is not enough.
+2. Add the grant back to `grants` (and its id to the college's `grants` list) or the item back to `lines`, with that
+   record as `source_url` and today's date as `as_of`. A college that left the map needs its `inst` entry back
+   (step 3 of "How to refresh" in `README.md`) with `kind: "grant"` or `"ep"`. Add the grant's `<item>` back to
+   `site/feed.xml`.
+3. Run `embed` and `check`, then remove the row from this file.
