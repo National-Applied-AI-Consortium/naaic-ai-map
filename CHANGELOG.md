@@ -12,6 +12,11 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- About: "What counts as a program" adds the credit rule (noncredit certificates and graduate programs do not count)
+  and says a press release or news story is not enough. Method: launch years come only from a first catalog listing
+  or first term, never a launch announcement; grants come from the NSF Award Search and funders' own award pages.
+  Data sources drops press-release announcements. Follows ADR 0001
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37).
 - Data: three programs now cite an official college page instead of a press release, per the rule that press
   releases are never evidence (ADR 0001, section 4; National-Applied-AI-Consortium/naaic-ai-map-planning#37). Santa
   Ana College's AI for Business AS cites the 2026-27 catalog (program code SAC.BAAI.AS). Harper College's AI and
