@@ -12,6 +12,13 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Data: the 31 start years that were dated by launch news now follow ADR 0001 section 2
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37). 30 cite the first catalog that lists the program, or its
+  first term. 27 of those keep their year. Three move later because the first catalog or term is later than the
+  announcement: Santa Ana AI for Business 2025 → 2026, Miami Dade Applied AI (AS) 2023 → 2024, and Miami Dade AI
+  Practitioner 2023 → 2024. Florida State College at Jacksonville's AI Systems Technology (AS) has no official source
+  for its start yet, so it shows no year; the program stays on the map. Growth table: 2023 goes from 10 to 8 programs,
+  2024 from 22 to 21, 2025 from 36 to 34, 2026 from 65 to 64.
 - About: "What counts as a program" adds the credit rule (noncredit certificates and graduate programs do not count)
   and says a press release or news story is not enough. Method: launch years come only from a first catalog listing
   or first term, never a launch announcement; grants come from the NSF Award Search and funders' own award pages.

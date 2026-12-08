@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "window": "2024-01-01",
  "inst": [
   {
@@ -7639,46 +7639,46 @@
    "year": 2020,
    "us": 2,
    "tx": 1,
-   "unknown": "211"
+   "unknown": "212"
   },
   {
    "year": 2021,
    "us": 3,
    "tx": 1,
-   "unknown": "211"
+   "unknown": "212"
   },
   {
    "year": 2022,
    "us": 4,
    "tx": 1,
-   "unknown": "211"
+   "unknown": "212"
   },
   {
    "year": 2023,
-   "us": 10,
+   "us": 8,
    "tx": 2,
-   "unknown": "211"
+   "unknown": "212"
   },
   {
    "year": 2024,
-   "us": 22,
+   "us": 21,
    "tx": 2,
-   "unknown": "211"
+   "unknown": "212"
   },
   {
    "year": 2025,
-   "us": 36,
+   "us": 34,
    "tx": 6,
-   "unknown": "211"
+   "unknown": "212"
   },
   {
    "year": 2026,
-   "us": 65,
+   "us": 64,
    "tx": 17,
-   "unknown": "211"
+   "unknown": "212"
   }
  ],
- "growth_unknown_us": "211",
+ "growth_unknown_us": "212",
  "growth_progs": [
   {
    "unitid": "225423",
@@ -7733,11 +7733,12 @@
    "name": "CIT, Artificial Intelligence Foundations, Advanced Technical Certificate",
    "award": "ATC",
    "fy": 2026,
-   "fy_src": "https://www.sanjac.edu/about/news/2026/san-jac-launches-new-ai-foundations-advanced-technical-certificate",
+   "fy_src": "https://publications.sanjac.edu/pdf/Catalog%202026-2027%20REV.pdf",
    "src": "https://publications.sanjac.edu/areas-study/science-technology-engineering-math/cit-artificial-intelligence-foundations-atc/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "San Jacinto 2026-27 catalog"
   },
   {
    "unitid": "229841",
@@ -7746,11 +7747,12 @@
    "name": "Artificial Intelligence and Data Science (AAS)",
    "award": "AAS",
    "fy": 2026,
-   "fy_src": "http://www.wcjc.edu/news/Press-Releases/2026/20260724-WCJC-OFFERS-ARTIFICIAL-INTELLIGENCE-PROGRAM.aspx",
+   "fy_src": "https://catalog.wcjc.edu/preview_program.php?catoid=2&poid=451",
    "src": "https://catalog.wcjc.edu/content.php?catoid=2&navoid=55",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "WCJC 2026-27 catalog"
   },
   {
    "unitid": "229841",
@@ -7759,11 +7761,12 @@
    "name": "Artificial Intelligence and Data Analytics (Level I Certificate)",
    "award": "Certificate (Level 1)",
    "fy": 2026,
-   "fy_src": "http://www.wcjc.edu/news/Press-Releases/2026/20260724-WCJC-OFFERS-ARTIFICIAL-INTELLIGENCE-PROGRAM.aspx",
+   "fy_src": "https://catalog.wcjc.edu/preview_program.php?catoid=2&poid=449",
    "src": "https://catalog.wcjc.edu/content.php?catoid=2&navoid=55",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "WCJC 2026-27 catalog"
   },
   {
    "unitid": "229841",
@@ -7772,11 +7775,12 @@
    "name": "Artificial Intelligence and Machine Learning (Level II Certificate)",
    "award": "Certificate (Level 2)",
    "fy": 2026,
-   "fy_src": "http://www.wcjc.edu/news/Press-Releases/2026/20260724-WCJC-OFFERS-ARTIFICIAL-INTELLIGENCE-PROGRAM.aspx",
+   "fy_src": "https://catalog.wcjc.edu/preview_program.php?catoid=2&poid=450",
    "src": "https://wcjc.edu/Academic-Maps/Computer-Science/CertificateII_ComputerScience_AI_Data.pdf",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "WCJC 2026-27 catalog"
   },
   {
    "unitid": "223427",
@@ -7891,11 +7895,12 @@
    "name": "Artificial Intelligence, B.S.",
    "award": "BS",
    "fy": 2026,
-   "fy_src": "https://news.unt.edu/news/2026/new-degree-programs-give-unt-students-more-ways-to-explore-emerging-fields.html",
+   "fy_src": "https://catalog.unt.edu/preview_program.php?catoid=40&poid=22347",
    "src": "https://engineering.unt.edu/cse/undergraduate/bsai.html",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "UNT 2026-27 undergraduate catalog"
   },
   {
    "unitid": "228796",
@@ -7904,11 +7909,12 @@
    "name": "BS in Artificial Intelligence",
    "award": "BS",
    "fy": 2025,
-   "fy_src": "https://www.utep.edu/cs/news/News-2024/utep-launches-bachelors-in-artificial-intelligence.html",
+   "fy_src": "https://catalog.utep.edu/archive/2025-2026/undergrad/college-of-engineering/computer-science/artificial-intelligence-bs/",
    "src": "https://catalog.utep.edu/undergrad/college-of-engineering/computer-science/artificial-intelligence-bs/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "UTEP 2025-26 catalog (archived)"
   },
   {
    "unitid": "135717",
@@ -7917,11 +7923,12 @@
    "name": "Applied Artificial Intelligence, Bachelor of Science",
    "award": "BS",
    "fy": 2024,
-   "fy_src": "https://news.mdc.edu/three-ai-programs-coming-this-fall/",
+   "fy_src": "https://web.archive.org/web/20240722195604/https://www.mdc.edu/academics/programs/csg/BS_AppliedArtificialIntelligence_csg.pdf",
    "src": "https://www.mdc.edu/appliedaibs/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "first_term",
+   "fy_src_label": "MDC course sequence guide, effective Fall 2024 (archived)"
   },
   {
    "unitid": "135717",
@@ -7929,12 +7936,13 @@
    "state": "FL",
    "name": "Applied Artificial Intelligence, Associate in Science",
    "award": "AS",
-   "fy": 2023,
-   "fy_src": "https://news.mdc.edu/three-ai-programs-coming-this-fall/",
+   "fy": 2024,
+   "fy_src": "https://www.mdc.edu/academics/documents/2022-2024MDCCollegeCatalog.pdf",
    "src": "https://www.mdc.edu/appliedai/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "MDC 2022-24 catalog, April 2024 revision, p. 91"
   },
   {
    "unitid": "135717",
@@ -7942,12 +7950,13 @@
    "state": "FL",
    "name": "Artificial Intelligence Practitioner, College Credit Certificate",
    "award": "College Credit Certificate",
-   "fy": 2023,
-   "fy_src": "https://news.mdc.edu/three-ai-programs-coming-this-fall/",
+   "fy": 2024,
+   "fy_src": "https://web.archive.org/web/20240601025115/https://www.mdc.edu/academics/programs/csg/CCC_ArtificialIntelligencePractitioner_csg.pdf",
    "src": "https://www.mdc.edu/aipractitioner/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "first_term",
+   "fy_src_label": "MDC course sequence guide, effective Spring 2024 (archived)"
   },
   {
    "unitid": "135717",
@@ -7956,11 +7965,12 @@
    "name": "Artificial Intelligence Awareness, College Credit Certificate",
    "award": "College Credit Certificate",
    "fy": 2023,
-   "fy_src": "https://news.mdc.edu/three-ai-programs-coming-this-fall/",
+   "fy_src": "https://web.archive.org/web/20231214013216/https://www.mdc.edu/academics/programs/csg/CCC_ArtificialIntelligenceAwareness_csg.pdf",
    "src": "https://www.mdc.edu/aiawareness/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "first_term",
+   "fy_src_label": "MDC course sequence guide, effective Fall 2023 (archived)"
   },
   {
    "unitid": "364025",
@@ -7969,11 +7979,12 @@
    "name": "Artificial Intelligence and Machine Learning (AAS 3891)",
    "award": "AAS",
    "fy": 2020,
-   "fy_src": "https://www.maricopa.edu/news/2020/maricopa-community-colleges-intel-launch-first-artificial-intelligence-associate-degree-program",
+   "fy_src": "https://www.cgc.edu/sites/default/files/inline-files/2020-2021-course-catalog.pdf",
    "src": "https://cgc.catalog.maricopa.edu/programs/3891-CGC08",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "CGCC 2020-21 catalog"
   },
   {
    "unitid": "364025",
@@ -7995,11 +8006,12 @@
    "name": "Foundations of Applied Artificial Intelligence (CCL 5364N)",
    "award": "Certificate of Completion (CCL)",
    "fy": 2026,
-   "fy_src": "https://www.scottsdalecc.edu/news/2026/ai-skills-one-semester-scc-launching-its-first-ai-certificate-program",
+   "fy_src": "https://scottsdalecc.catalog.maricopa.edu/programs/5364N-SCC05",
    "src": "https://www.scottsdalecc.edu/degrees-certificates/computer-and-information-technology/foundations-applied-artificial-intelligence-5364n-ccl",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Maricopa catalog, effective Fall 2026"
   },
   {
    "unitid": "198260",
@@ -8008,11 +8020,12 @@
    "name": "Artificial Intelligence (A25710), Associate in Applied Science",
    "award": "AAS",
    "fy": 2024,
-   "fy_src": "https://www.cpcc.edu/news/central-piedmont-offer-degree-program-artificial-intelligence",
+   "fy_src": "https://catalog.cpcc.edu/archives/2024-2025_FINAL_Catalog_with_cover1.pdf",
    "src": "https://www.cpcc.edu/academics/browse-programs/artificial-intelligence/artificial-intelligence-aas",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Central Piedmont 2024-25 catalog, p. 91"
   },
   {
    "unitid": "187532",
@@ -8047,11 +8060,12 @@
    "name": "Artificial Intelligence (AI) Certificate",
    "award": "Certificate",
    "fy": 2024,
-   "fy_src": "https://www.grcc.edu/about-grcc/news/mi-lieutenant-governor-gilchrist-explores-grccs-ai-incubator",
+   "fy_src": "https://catalog.grcc.edu/preview_program.php?catoid=57&poid=12789",
    "src": "https://www.grcc.edu/programs/artificial-intelligence-ai-certificate",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "GRCC 2024-25 catalog (archived)"
   },
   {
    "unitid": "144218",
@@ -8060,11 +8074,12 @@
    "name": "Artificial Intelligence and Machine Learning Development, Associate of Applied Science",
    "award": "AAS",
    "fy": 2026,
-   "fy_src": "https://colleges.ccc.edu/2026/08/05/city-colleges-of-chicago-launches-its-first-ai-degree-program",
+   "fy_src": "https://catalog.ccc.edu/academic-program-requirements/artificial-intelligence-and-machine-learning-development-aas/",
    "src": "https://catalog.ccc.edu/academic-program-requirements/artificial-intelligence-and-machine-learning-development-aas/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "City Colleges of Chicago 2026-27 catalog"
   },
   {
    "unitid": "113333",
@@ -8126,11 +8141,12 @@
    "name": "Artificial Intelligence, AAS",
    "award": "AAS",
    "fy": 2025,
-   "fy_src": "https://www.dmacc.edu/pathways/it/marketing/ai.html",
+   "fy_src": "https://catalog.dmacc.edu/preview_program.php?catoid=28&poid=5057",
    "src": "https://catalog.dmacc.edu/preview_program.php?catoid=28&poid=5057",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "DMACC 2025-26 catalog (archived)"
   },
   {
    "unitid": "153214",
@@ -8144,19 +8160,6 @@
    "as_of": "2026-10-08",
    "conf": "high",
    "method": "catalog_first_listed"
-  },
-  {
-   "unitid": "133702",
-   "inst": "Florida State College at Jacksonville",
-   "state": "FL",
-   "name": "Artificial Intelligence Systems Technology (A.S.)",
-   "award": "AS",
-   "fy": 2024,
-   "fy_src": "https://careersourcenortheastflorida.com/florida-state-college-at-jacksonville-launches-artificial-intelligence-associates-degree-program/",
-   "src": "https://www.fscj.edu/program?pCode=2159",
-   "as_of": "2026-10-08",
-   "conf": "high",
-   "method": "launch_news"
   },
   {
    "unitid": "114859",
@@ -8178,11 +8181,12 @@
    "name": "Computer Programming AAS, Artificial Intelligence & Machine Learning Option",
    "award": "AAS",
    "fy": 2026,
-   "fy_src": "https://atlanticcape.edu/aiprogram",
+   "fy_src": "https://catalog.atlanticcape.edu/sites/default/files/pdf/pdf_generator/20262027-catalog.pdf",
    "src": "https://atlanticcape.edu/aiprogram",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Atlantic Cape 2026-27 catalog"
   },
   {
    "unitid": "182005",
@@ -8230,11 +8234,12 @@
    "name": "Applied Artificial Intelligence (2150)",
    "award": "AS",
    "fy": 2025,
-   "fy_src": "https://www.broward.edu/about/leadership/presidents-newsletter/newsletters/march-2025.html",
+   "fy_src": "https://catalog.broward.edu/pdf/2025-2026%20Broward%20College%20Catalog_FINAL.pdf",
    "src": "https://catalog.broward.edu/programs-study/applied-artificial-intelligence-associate-science",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Broward 2025-26 catalog, p. 105"
   },
   {
    "unitid": "132709",
@@ -8243,11 +8248,12 @@
    "name": "Artificial Intelligence Practitioner (6385)",
    "award": "Technical Certificate",
    "fy": 2025,
-   "fy_src": "https://www.broward.edu/about/leadership/presidents-newsletter/newsletters/march-2025.html",
+   "fy_src": "https://catalog.broward.edu/pdf/2025-2026%20Broward%20College%20Catalog_FINAL.pdf",
    "src": "https://catalog.broward.edu/technical-certificates/artificial-intelligence-practitioner-technical-certificate/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Broward 2025-26 catalog, p. 396"
   },
   {
    "unitid": "198622",
@@ -8256,11 +8262,12 @@
    "name": "Artificial Intelligence Technology",
    "award": "AAS",
    "fy": 2026,
-   "fy_src": "https://www.gtcc.edu/about/news-and-events/2026/03/gtcc-expands-academic-offerings-with-ai-digital-media-programs.php",
+   "fy_src": "https://catalog.gtcc.edu/preview_program.php?catoid=17&poid=8277",
    "src": "https://catalog.gtcc.edu/preview_program.php?catoid=17&poid=8277&returnto=1774",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "GTCC 2026-27 catalog (\"New program for 2026-27\")"
   },
   {
    "unitid": "198455",
@@ -8295,11 +8302,12 @@
    "name": "Information Technology: Artificial Intelligence",
    "award": "AAS",
    "fy": 2024,
-   "fy_src": "https://abtech.edu/AI",
+   "fy_src": "https://abtech.edu/sites/default/files/2025-02/2024-2025-abtech-catalog.pdf",
    "src": "https://abtech.edu/program/information-technology-artificial-intelligence-aas",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "A-B Tech 2024-25 catalog, p. 165"
   },
   {
    "unitid": "199786",
@@ -8334,11 +8342,12 @@
    "name": "Artificial Intelligence Pathway",
    "award": "AAS (pathway)",
    "fy": 2023,
-   "fy_src": "https://www.blueridge.edu/2023/04/26/blue-ridge-launches-new-programs-for-the-fall",
+   "fy_src": "https://blueridge.smartcatalogiq.com/-/media/institution/blue-ridge-community-college/historical-catalogs/2023-2024%20Catalog%20-%20Blue%20Ridge%20Community%20College.pdf",
    "src": "https://www.blueridge.edu/programs-courses/information-technology-computer/artificial-intelligence-pathway/",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Blue Ridge 2023-24 catalog"
   },
   {
    "unitid": "121619",
@@ -8346,12 +8355,13 @@
    "state": "CA",
    "name": "Artificial Intelligence for Business",
    "award": "AS",
-   "fy": 2025,
-   "fy_src": "https://sac.edu/pio/press_release/250722_sac_introduces_ai_for_business_degree",
+   "fy": 2026,
+   "fy_src": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_10_13_26.pdf#page=103",
    "src": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_10_13_26.pdf#page=103",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Santa Ana 2026-27 catalog, p. 103"
   },
   {
    "unitid": "149842",
@@ -8360,11 +8370,12 @@
    "name": "Artificial Intelligence and Cloud Computing",
    "award": "AAS",
    "fy": 2025,
-   "fy_src": "https://www.harpercollege.edu/about/news/archives/2025/artificial-intelligence-associate-degree.php",
+   "fy_src": "https://catalog.harpercollege.edu/archive/2025-2026/catalog/programs/ai-aas/",
    "src": "https://www.harpercollege.edu/academics/business/ai-cloud-computing/ai-cloudcomputing-degree.php",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Harper 2025-26 catalog (archived)"
   },
   {
    "unitid": "149842",
@@ -8373,11 +8384,12 @@
    "name": "AI Strategist",
    "award": "Certificate",
    "fy": 2026,
-   "fy_src": "https://www.harpercollege.edu/about/news/archives/2026/ai-certificate-programs.php",
+   "fy_src": "https://catalog.harpercollege.edu/catalog/programs/ai-strategist-certificate/",
    "src": "https://www.harpercollege.edu/academics/business/ai-cloud-computing/ai-strategist-certificate.php",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Harper 2026-27 catalog"
   },
   {
    "unitid": "149842",
@@ -8386,11 +8398,12 @@
    "name": "Computer Vision/Deep Learning Specialist",
    "award": "Certificate",
    "fy": 2026,
-   "fy_src": "https://www.harpercollege.edu/about/news/archives/2026/ai-certificate-programs.php",
+   "fy_src": "https://catalog.harpercollege.edu/catalog/programs/computer-vision-deep-learn-certificate/",
    "src": "https://www.harpercollege.edu/academics/business/ai-cloud-computing/deep-learning-certificate.php",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Harper 2026-27 catalog"
   },
   {
    "unitid": "147800",
@@ -8399,11 +8412,12 @@
    "name": "Essential Applications of Artificial Intelligence",
    "award": "Certificate",
    "fy": 2024,
-   "fy_src": "https://www.oakton.edu/about/news/2023/12/new-oakton-college-ai-certificate-will-prepare-students-for-cutting-edge-jobs.php",
+   "fy_src": "https://catalog.oakton.edu/archive/2024-2025/career-programs-pathways/computer-information-systems/essential-applications-ai-certificate/",
    "src": "https://www.oakton.edu/academics/list-of-programs/ai-certificate.php",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Oakton 2024-25 catalog (archived)"
   },
   {
    "unitid": "205841",
@@ -8412,11 +8426,12 @@
    "name": "Artificial Intelligence (major 5248)",
    "award": "Certificate of Essential Coursework (CEC)",
    "fy": 2024,
-   "fy_src": "https://www.starkstate.edu/ai",
+   "fy_src": "https://www.starkstate.edu/wp-content/uploads/2026/08/Catalog_2024_25.pdf",
    "src": "https://catalog.starkstate.edu/programs/artificial-intelligence-cec/index.html",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Stark State 2024-25 catalog"
   },
   {
    "unitid": "205841",
@@ -8425,11 +8440,12 @@
    "name": "Artificial Intelligence (AI) Fundamentals",
    "award": "Certificate",
    "fy": 2024,
-   "fy_src": "https://www.starkstate.edu/ai",
+   "fy_src": "https://www.starkstate.edu/wp-content/uploads/2026/08/Catalog_2024_25.pdf",
    "src": "https://www.starkstate.edu/academics/explore-all-programs/artificial-intelligence-ai-fundamentals-certificate",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "Stark State 2024-25 catalog"
   },
   {
    "unitid": "221485",
@@ -8451,11 +8467,12 @@
    "name": "AI Data Specialist",
    "award": "Associate Degree",
    "fy": 2024,
-   "fy_src": "https://www.wctc.edu/WCTC-News/WCTC-announces-new-applied-AI-center-to-focus-on-emerging-technology-strengthen-business-and-industry.htm",
+   "fy_src": "https://catalog.wctc.edu/archivedcatalogs/2024-2025/pdf/2024-2025%20Catalog.pdf",
    "src": "https://www.wctc.edu/WCTC/Community/AI-at-WCTC/AI-Academic-Programs/AI-Associates-Degrees-Certificates",
-   "as_of": "2026-10-08",
+   "as_of": "2026-12-08",
    "conf": "high",
-   "method": "launch_news"
+   "method": "catalog_first_listed",
+   "fy_src_label": "WCTC 2024-25 catalog, p. 23"
   },
   {
    "unitid": "191719",
