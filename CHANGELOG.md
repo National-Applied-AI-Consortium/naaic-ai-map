@@ -12,6 +12,10 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Data: Houston City College's AI AAS no longer shows an "Also" news link (CC Daily) next to its start-year source,
+  which is still its 2020-21 catalog. ADR 0001 section 4 does not accept news as evidence, and this was the only
+  such link, so the site code that displayed these links is gone too
+  (National-Applied-AI-Consortium/naaic-ai-map-planning#37).
 - Data: the 31 start years that were dated by launch news now follow ADR 0001 section 2
   (National-Applied-AI-Consortium/naaic-ai-map-planning#37). 30 cite the first catalog that lists the program, or its
   first term. 27 of those keep their year. Three move later because the first catalog or term is later than the
