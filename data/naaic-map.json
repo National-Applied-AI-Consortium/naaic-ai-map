@@ -7692,13 +7692,7 @@
    "as_of": "2026-10-08",
    "conf": "high",
    "method": "catalog_first_listed",
-   "fy_src_label": "HCC 2020-21 catalog (archived)",
-   "fy_also": [
-    {
-     "label": "CC Daily, Mar 18, 2024",
-     "url": "https://www.ccdaily.com/2024/03/the-latest-intelligence-on-ai-degrees"
-    }
-   ]
+   "fy_src_label": "HCC 2020-21 catalog (archived)"
   },
   {
    "unitid": "225423",
@@ -8617,12 +8611,6 @@
    "conf": "high",
    "method": "catalog_first_listed",
    "fy_src_label": "HCC 2020-21 catalog (archived)",
-   "fy_also": [
-    {
-     "label": "CC Daily, Mar 18, 2024",
-     "url": "https://www.ccdaily.com/2024/03/the-latest-intelligence-on-ai-degrees"
-    }
-   ],
    "label": "AAS 2020",
    "title": "HCC AAS"
   },
