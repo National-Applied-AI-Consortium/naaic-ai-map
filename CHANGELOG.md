@@ -12,6 +12,13 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Map page, review round 1: the release is the map only. The Grants and News tabs and the RSS link are gone from
+  the page (the pages stay in `site/` for a later release), and college cards show programs only. Partnership lines,
+  their toggle and their legend entry are removed. The title names community colleges ("AI Programs at U.S. Community
+  Colleges"). A short intro with three how-to steps sits above the map, the legend moves above the map and is larger,
+  dots are larger (radius 2.6 → 3.6 px), and the zoom hint moves to the top centre of the map. The college list gets
+  a search box (college, city, state or program), its own credential filter (kept in step with the one above the
+  map), and shows 25 colleges with a "See all" button. About drops the grants and partnership-line text.
 - Data: Houston City College's AI AAS no longer shows an "Also" news link (CC Daily) next to its start-year source,
   which is still its 2020-21 catalog. ADR 0001 section 4 does not accept news as evidence, and this was the only
   such link, so the site code that displayed these links is gone too

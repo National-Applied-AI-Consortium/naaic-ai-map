@@ -183,3 +183,10 @@ test("the filter picks up a new credential type from one new table row (naaic-ai
   assert.deepEqual(p.types(), ["tc", "tt", "ta", "tb"]);
 });
 
+
+test("list search matches college name, city, state or program name, case already lowered", () => {
+  const p = page([{ ...college("m", assoc("Applied AI")), name: "Miami Dade College", city: "Miami", state: "FL", sn: "Florida" }]);
+  const hit = (q) => p.run(`matchQ(C.m,${JSON.stringify(q)})`);
+  for (const q of ["", "dade", "miami", "fl", "florida", "applied ai"]) assert.equal(hit(q), true, q);
+  assert.equal(hit("texas"), false);
+});
