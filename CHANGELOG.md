@@ -12,6 +12,8 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Feedback form: a "Send feedback" link in the intro and About, and an "Info wrong? Tell us" link on each college card
+  that opens the form with the college's name filled in.
 - Map page, review round 1: the release is the map only. The Grants and News tabs and the RSS link are gone from
   the page (the pages stay in `site/` for a later release), and college cards show programs only. Partnership lines,
   their toggle and their legend entry are removed. The title names community colleges ("AI Programs at U.S. Community
