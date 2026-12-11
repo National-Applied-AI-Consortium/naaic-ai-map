@@ -54,13 +54,14 @@ Checked Nov 4, 2026 (`naaic-ai-map-planning#1`). These programs were on the map 
 
 El Camino stays as the other end of a partnership line. County College of Morris's grant came off on Dec 7, 2026; see "Grants taken off" below.
 
-## Announced, never on the map (1)
+## Announced, never on the map (2)
 
-Checked Nov 5, 2026. This program stays off the map until a catalog entry or approved program shows its award type and units.
+Moorpark checked Nov 5, 2026; Richmond checked Dec 11, 2026. Each stays off the map until an official catalog entry or program page shows the college offers it, with its award type.
 
 | College | Program | What the source says | Source |
 |---|---|---|---|
 | Moorpark College, Moorpark, CA | Applied Artificial Intelligence certificate | A $3,000,000 grant "will fund" the certificate. No start term, units or award type. Not in the 2026-27 catalog's program list. | https://www.moorparkcollege.edu/news/3-million-federal-grant-brings-applied-ai-training-moorpark-college-students |
+| Richmond Community College, Hamlet, NC | Associate in Applied Science in Artificial Intelligence | The Board of Trustees approved the degree on Dec 2, 2026. It "will be available starting in the 2027 Fall Semester". News story only; no college page yet. Check the 2027-28 catalog. | https://www.richmondobserver.com/stories/richmondcc-gets-green-light-to-offer-associate-degree-in-artificial-intelligence,117055 |
 
 Moorpark College's grant came off on Dec 7, 2026; see "Grants taken off" below.
 
