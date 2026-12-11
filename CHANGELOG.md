@@ -14,6 +14,7 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 - Phones: all four credential chips above the map fit on one row at 360 px wide (they scrolled sideways before),
   and the list search box uses 16 px text so iPhones no longer zoom in when it is tapped.
+- List heading: "All states · 177 colleges" no longer ends in "by 2026", left over from the removed year slider.
 - Feedback form: a "Send feedback" link in the intro and About, and an "Info wrong? Tell us" link on each college card
   that opens the form with the college's name filled in.
 - Map page, review round 1: the release is the map only. The Grants and News tabs and the RSS link are gone from
