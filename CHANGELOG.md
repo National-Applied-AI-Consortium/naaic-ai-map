@@ -12,6 +12,11 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Map page, review round 2: the college list is sorted by college name, not by state, and each college in it has an
+  "Info wrong? Tell us" link to the feedback form with the college filled in. "Send feedback" is now a button under
+  the how-to steps. After a state is clicked, its colleges list directly under the map at every window width (wide
+  screens put them beside the map before). The launch-year and IPEDS completions table is removed, and About no
+  longer refers to it. Each program still shows its sourced launch year in the list.
 - Phones: all four credential chips above the map fit on one row at 360 px wide (they scrolled sideways before),
   and the list search box uses 16 px text so iPhones no longer zoom in when it is tapped.
 - List heading: "All states · 177 colleges" no longer ends in "by 2026", left over from the removed year slider.
