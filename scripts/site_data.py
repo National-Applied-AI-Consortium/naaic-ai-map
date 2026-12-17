@@ -306,6 +306,16 @@ def post_text(c, url):
             f"\n\nSee them on {TITLE}: {url}")
 
 
+CODE = re.compile(r"\s*\((?:[A-Za-z]{2,5} )?(?=[\w.-]*\d)[A-Z0-9][\w.-]*\)")
+
+
+def shown_name(p, c):
+    """The program name without the college's own code in brackets, such as "(2150)", unless the code is all that
+    tells two of the college's programs apart. Same rule as PN() in site/index.html."""
+    n = CODE.sub("", p["name"])
+    return p["name"] if sum(CODE.sub("", q["name"]) == n for q in c["programs"]) > 1 else n
+
+
 def award_label(p):
     """The map's credential name, then the college's own name for it when that adds something: "Bachelor's degree · BS"."""
     kind, detail = CREDS[rank(p)][1].capitalize(), p.get("award_detail") or ""
@@ -345,7 +355,7 @@ def college_page(c, assets, n_colleges):
             f"({', '.join(counts)}). Each program links to an official college source.")
     title = f"{c['name']}: AI Programs | {TITLE}"
     items = "".join(
-        f'<li><span class="pn">{e(p["name"])}</span><span class="pm">{e(award_label(p))} · '
+        f'<li><span class="pn">{e(shown_name(p, c))}</span><span class="pm">{e(award_label(p))} · '
         f'<a href="{e(p["source_url"])}" target="_blank" rel="noopener noreferrer">Source: {e(re.sub(r"^www[.]", "", urllib.parse.urlsplit(p["source_url"]).hostname or ""))}<span aria-hidden="true"> ↗</span></a>'
         f' · checked {date_label(p["as_of"])}</span></li>\n' for p in progs)
     share = "https://www.linkedin.com/sharing/share-offsite/?url=" + urllib.parse.quote(url, safe="")

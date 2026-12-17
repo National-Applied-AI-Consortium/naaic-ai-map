@@ -198,6 +198,14 @@ class CollegePages(unittest.TestCase):
         self.assertEqual(post("BAS/Bachelor's", "AAS/AS (associate)"),
                          "Sample College (Townville, NJ) offers 2 AI programs, from an associate degree to a bachelor's degree")
 
+    def test_program_names_drop_codes_unless_two_programs_would_look_the_same(self):
+        c = college("Certificate", "AAS/AS (associate)", "Certificate")
+        for p, name in zip(c["programs"], ["AI (A25710)", "AI (C25710)", "AI Data Specialist (10-156-4)"]):
+            p["name"] = name
+        self.assertEqual([site_data.shown_name(p, c) for p in c["programs"]], ["AI (A25710)", "AI (C25710)", "AI Data Specialist"])
+        keep = {"name": "AI Foundations certificate (9 credits)"}
+        self.assertEqual(site_data.shown_name(keep, {"programs": [keep]}), keep["name"])
+
     def test_a_data_edit_without_pages_is_a_problem(self):
         self.assertEqual(site_data.pages_problems(self.D, self.html), [])
         D = json.loads(json.dumps(self.D))
