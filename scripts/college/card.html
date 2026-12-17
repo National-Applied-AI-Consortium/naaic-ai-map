@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- The shared LinkedIn preview card (card.png) for every college page. It holds no counts or address, so it doesn't go stale.
+     To redraw it, put inter.woff and naaic-logo.png from site/college/ next to this file (drop the hash from their names), then:
+     google-chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=card.png card.html -->
+<html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Inter";src:url(inter.woff) format("woff");font-weight:400 700}
+body{margin:0}
+.c{width:1200px;height:630px;box-sizing:border-box;padding:64px 72px;background:#1B3466;color:#fff;font-family:Inter,sans-serif;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.c svg{position:absolute;right:-60px;top:120px;opacity:.14}
+img{height:44px;width:auto;align-self:flex-start}
+h1{margin:0;font-size:84px;line-height:92px;font-weight:700;letter-spacing:-.03em;max-width:900px}
+p{margin:16px 0 0;font-size:34px;line-height:44px;font-weight:500;color:#E2E8F0;max-width:940px}
+.f{border-top:1px solid rgba(201,214,238,.35);padding-top:24px;font-size:26px;line-height:32px;font-weight:600;color:#06BABA}
+</style></head><body><div class="c">
+<svg width="420" height="420" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 0c2 22 18 38 40 40-22 2-38 18-40 40-2-22-18-38-40-40 22-2 38-18 40-40z" fill="#06BABA"/></svg>
+<img src="naaic-logo.png" alt="National Applied AI Consortium">
+<div><h1>Who is teaching AI today?</h1><p>AI certificates and degrees at U.S. community colleges, each linked to an official college source.</p></div>
+<div class="f">AI Programs at U.S. Community Colleges</div>
+</div></body></html>

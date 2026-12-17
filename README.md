@@ -129,11 +129,13 @@ Updates are made by hand in reviewed batches. Nothing updates on its own.
    python3 scripts/refresh_ipeds_cip.py      # only to recheck NCES: rewrites data/ipeds_cip110102_*.csv
    python3 scripts/site_data.py ipeds        # after refresh_ipeds_cip.py, then embed: new downloads change "as of"
    python3 scripts/site_data.py embed
+   python3 scripts/site_data.py pages        # rebuilds site/college/, sitemap.xml and robots.txt from the data
    python3 scripts/site_data.py check
    ```
    `check` stops on a missing source link or date, a program whose status isn't "offered", a dot with no program, a partnership line to an unknown
    college, a non-confirmed growth row, growth table counts that don't match the rows, a featured entry that is incomplete
-   or has a logo that isn't embedded, or IPEDS rows that don't match the by-year CSV.
+   or has a logo that isn't embedded, IPEDS rows that don't match the by-year CSV, or college pages, sitemap or canonical
+   links that don't match the data (run `pages`).
 5. **Update the parts that are written by hand.**
    - The "Updated" date in the page header of `site/index.html` and `site/news/index.html`.
    - New grants in `site/feed.xml` (one `<item>` each, newest first) and its `lastBuildDate`.
@@ -199,9 +201,24 @@ The current host stays the live map until the team switches to GitHub Pages.
 
 ## Hosting
 
-Any static host works: upload the contents of `site/` as the web root. The canonical address in
-`site/index.html`, `site/feed.xml`, `site/robots.txt` and `site/sitemap.xml` is currently
-https://naaic-ai-map.vercel.app/. Change those if the site moves to a new address.
+Any static host works: upload the contents of `site/` as the web root. The public address is `BASE` in
+`scripts/site_data.py`. To move the site, change `BASE` and run `python3 scripts/site_data.py pages`: it rewrites the
+college pages, `site/sitemap.xml`, `site/robots.txt` and the canonical links in `site/index.html` and
+`site/news/index.html`. `site/feed.xml` is written by hand and still names https://naaic-ai-map.vercel.app/.
+
+## College pages
+
+`python3 scripts/site_data.py pages` writes one page per college on the map to `site/college/<unitid>/index.html`.
+The IPEDS unit ID never changes, so shared links keep working if a college is renamed. Each page lists the college's
+programs with their sources, and has a LinkedIn share link, copy-ready post text and the "Info wrong? Tell us" link.
+The pages are plain HTML, so search engines and AI assistants that don't run JavaScript can read them.
+
+- The pages share hashed files in `site/college/`: the stylesheet and script (from `scripts/college/`), the Inter
+  font and the header logo (both taken from `site/index.html`), and the preview card `card.png`. A visitor downloads
+  them once for every college page.
+- `card.png` is one card for every college. Its source and the command that redraws it are in `scripts/college/card.html`.
+- Never edit `site/college/` by hand: `check` fails when it doesn't match the data.
+- Each page's `<head>` has a marked spot for JSON-LD structured data.
 
 ## License
 
