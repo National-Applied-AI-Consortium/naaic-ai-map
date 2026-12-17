@@ -12,6 +12,10 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Program names no longer show the college's own program code in brackets, such as "(2150)" or "(AAS 3891)", in the
+  college card and the list. A code stays when it is the only thing that tells two of a college's programs apart.
+  Search still matches codes, and the data keeps the full names.
+- The header says "Data updated" instead of "Updated", because the date is when the map's data last changed.
 - Launch years are hidden until they are verified: no year next to programs in the list, no amber "needs
   confirmation" dots or count, and About no longer describes launch years. The years stay in `data/naaic-map.json`, and
   `SHOW_YEARS` in `site/index.html` brings them back. This replaces "Each program still shows its sourced launch year"
