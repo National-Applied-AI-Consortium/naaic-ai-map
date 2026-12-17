@@ -15,6 +15,7 @@ const at = (prefix) => {
 const SCRIPT = [
   lines[at("const C=")],
   lines[at("const esc=")],
+  lines[at("const PN=")],
   ...lines.slice(at("const YEARS="), at("const pinned=") + 1),
   lines[at("const CRED=")],
   lines[at("const rowHTML=")],
@@ -199,4 +200,20 @@ test("the published page shows no launch years, amber dots or need-confirmation 
   assert.equal(p.run(`Object.keys(PFY).length+Object.keys(AMB).length+Object.keys(FY).length`), 0);
   assert.deepEqual(p.shown(null, 2026), ["certOnly", "assocAndCert", "bachAndUndatedCert", "undated"]);
   assert.equal(p.run(`ambC(C.undated)`), false);
+});
+
+test("program names drop the college's program code in brackets, and keep other notes", () => {
+  const p = page(SAMPLE);
+  const pn = (s) => p.run(`PN(${JSON.stringify(s)})`);
+  assert.equal(pn("Applied Artificial Intelligence (2150)"), "Applied Artificial Intelligence");
+  assert.equal(pn("Artificial Intelligence and Machine Learning (AAS 3891)"), "Artificial Intelligence and Machine Learning");
+  assert.equal(pn("Artificial Intelligence, Certificate of Achievement (3_CT_AI)"), "Artificial Intelligence, Certificate of Achievement");
+  assert.equal(pn("Artificial Intelligence (A25710), Associate in Applied Science"), "Artificial Intelligence, Associate in Applied Science");
+  assert.equal(pn("AI Data Specialist, AAS (10-156-4)"), "AI Data Specialist, AAS");
+  assert.equal(pn("Artificial Intelligence (major 5248)"), "Artificial Intelligence");
+  for (const keep of ["AI Foundations certificate (9 credits)", "Artificial Intelligence (certificate, CIP 11.0102)", "Applied AI (Online)"])
+    assert.equal(pn(keep), keep);
+  const two = JSON.stringify({ programs: [{ name: "Artificial Intelligence (A25710)" }, { name: "Artificial Intelligence (C25710)" }, { name: "AI Data (10-156-4)" }] });
+  assert.equal(p.run(`PN("Artificial Intelligence (C25710)",${two})`), "Artificial Intelligence (C25710)");
+  assert.equal(p.run(`PN("AI Data (10-156-4)",${two})`), "AI Data");
 });
