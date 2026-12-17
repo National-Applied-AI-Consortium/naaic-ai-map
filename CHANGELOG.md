@@ -12,6 +12,12 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- Launch years are hidden until they are verified: no year next to programs in the list, no amber "needs
+  confirmation" dots or count, and About no longer describes launch years. The years stay in `data/naaic-map.json`, and
+  `SHOW_YEARS` in `site/index.html` brings them back. This replaces "Each program still shows its sourced launch year"
+  in the review round 2 entry below.
+- The "Dot color shows…" legend card is gone. Its sentence now heads the credential filter card, and each credential
+  chip carries its dot color. On phones the chips wrap to a second row instead of scrolling sideways.
 - Map page, review round 2: the college list is sorted by college name, not by state, and each college in it has an
   "Info wrong? Tell us" link to the feedback form with the college filled in. "Send feedback" is now a button under
   the how-to steps. After a state is clicked, its colleges list directly under the map at every window width (wide

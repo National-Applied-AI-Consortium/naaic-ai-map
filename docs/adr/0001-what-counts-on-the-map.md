@@ -1,7 +1,7 @@
 # 0001: What counts on the map, and how a row is verified
 
 - **Status:** proposed. The rules below are applied today; reviewers have not signed them off yet (National-Applied-AI-Consortium/naaic-ai-map-planning#2).
-- **Date:** 2026-12-02, updated 2026-12-07
+- **Date:** 2026-12-02, updated 2026-12-16
 
 ## Context
 
@@ -29,6 +29,7 @@ Two more rules decide where a program shows:
 
 ### 2. Start years
 
+- **Hidden for now (2026-12-16):** the public map shows no start years until they are verified. The rules below still apply to the start years kept in the data, and they apply again when the map shows them.
 - A program shows a start year only when an official source dates its start: its first catalog listing or its first term. A launch announcement or press release never dates a start.
 - A year that rests on an approval date or an approximate source is marked "needs confirmation".
 - A program with no sourced start year stays on the map and shows no year. The growth table leaves it out and counts it in a note.

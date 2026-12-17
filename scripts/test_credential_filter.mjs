@@ -19,6 +19,9 @@ const SCRIPT = [
   lines[at("const CRED=")],
   lines[at("const rowHTML=")],
 ].join("\n");
+// The published page hides launch years (SHOW_YEARS=false). Most tests below turn them on to keep the year logic tested for when they return.
+assert.ok(SCRIPT.includes("SHOW_YEARS=false"), "page no longer sets SHOW_YEARS=false");
+const WITH_YEARS = SCRIPT.replace("SHOW_YEARS=false", "SHOW_YEARS=true");
 
 const cert = (name) => ({ name, award: "Certificate" });
 const assoc = (name) => ({ name, award: "AAS/AS (associate)" });
@@ -39,10 +42,10 @@ const YEARS = [
   ["bachAndUndatedCert", "BS", 2018],
 ];
 
-function page(inst = SAMPLE, growth_progs = YEARS.map(([unitid, name, fy]) => ({ unitid, name, fy }))) {
+function page(inst = SAMPLE, growth_progs = YEARS.map(([unitid, name, fy]) => ({ unitid, name, fy })), script = WITH_YEARS) {
   const D = { inst, grants: [], growth: [2020, 2021, 2022, 2023, 2024, 2025, 2026].map((year) => ({ year })), growth_progs };
   const ctx = vm.createContext({ D });
-  vm.runInContext(SCRIPT, ctx);
+  vm.runInContext(script, ctx);
   const run = (code) => vm.runInContext(code, ctx);
   return {
     run,
@@ -189,4 +192,11 @@ test("list search matches college name, city, state or program name, case alread
   const hit = (q) => p.run(`matchQ(C.m,${JSON.stringify(q)})`);
   for (const q of ["", "dade", "miami", "fl", "florida", "applied ai"]) assert.equal(hit(q), true, q);
   assert.equal(hit("texas"), false);
+});
+
+test("the published page shows no launch years, amber dots or need-confirmation counts", () => {
+  const p = page(SAMPLE, [...YEARS.map(([unitid, name, fy]) => ({ unitid, name, fy })), { unitid: "undated", name: "No year", fy: 2025, conf: "medium" }], SCRIPT);
+  assert.equal(p.run(`Object.keys(PFY).length+Object.keys(AMB).length+Object.keys(FY).length`), 0);
+  assert.deepEqual(p.shown(null, 2026), ["certOnly", "assocAndCert", "bachAndUndatedCert", "undated"]);
+  assert.equal(p.run(`ambC(C.undated)`), false);
 });
