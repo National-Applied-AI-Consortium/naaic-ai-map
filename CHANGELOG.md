@@ -12,6 +12,13 @@ The `site/` folder in this repo is build a93c7d7b, which is the live build.
 
 ## Unreleased (in the repo, not yet live)
 
+- One page per college at `college/<unitid>/` (177 pages), built from the data by `site_data.py pages`. Each lists the
+  college's programs with credential, source link and checked date, and has a LinkedIn share link, copy-ready post
+  text, a "Copy link" button and "Info wrong? Tell us". Every page has its own title, description, canonical link and
+  link-preview tags, with one shared preview card. The map's college popup and each college in the list link to the
+  college's page. `sitemap.xml` lists the map and every college page (the hidden News page is no longer listed).
+  `robots.txt`, the sitemap and the canonical links now use the GitHub Pages address instead of the old one; one
+  setting (`BASE`) changes them all. `check` fails if the pages don't match the data.
 - Program names no longer show the college's own program code in brackets, such as "(2150)" or "(AAS 3891)", in the
   college card and the list. A code stays when it is the only thing that tells two of a college's programs apart.
   Search still matches codes, and the data keeps the full names.

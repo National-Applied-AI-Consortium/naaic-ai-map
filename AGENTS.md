@@ -8,11 +8,11 @@ Some existing rows still break these rules; the cleanup is tracked in the issue 
 
 - What counts as a program, what proves it, and how a row is verified when AI is used: `docs/adr/0001-what-counts-on-the-map.md`. Follow it; change it only in a reviewed pull request.
 - Personal contact details stay out of the repo (`PERSONAL` in `scripts/common.py`).
-- Pages stay self-contained: fonts, images and scripts live inside the HTML. The Content-Security-Policy blocks everything else.
+- Pages load nothing from other sites. `site/index.html` is self-contained: its fonts, images and scripts live inside the HTML. The college pages share hashed files in `site/college/`. The Content-Security-Policy blocks everything else.
 
 ## Changing the data
 
-Read "How to refresh" in `README.md` first. Edit `data/naaic-map.json`; `scripts/site_data.py embed` copies it onto the single `const D={` line in `site/index.html`.
+Read "How to refresh" in `README.md` first. Edit `data/naaic-map.json`; `scripts/site_data.py embed` copies it onto the single `const D={` line in `site/index.html`, then `scripts/site_data.py pages` rebuilds `site/college/`, `site/sitemap.xml` and `site/robots.txt`. Never edit those by hand.
 
 `check` skips the hand-written parts, so confirm these yourself: the "Updated" dates, `site/feed.xml` and the news filter counts.
 

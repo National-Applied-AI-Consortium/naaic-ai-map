@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for the data check in site_data.py. Run from the repo root: python3 scripts/test_site_data.py"""
-import contextlib, csv, io, pathlib, tempfile, unittest
+import contextlib, csv, html, io, json, pathlib, re, tempfile, unittest, urllib.parse
 from unittest import mock
 
 import site_data
@@ -141,6 +141,76 @@ class Worklist(unittest.TestCase):
                 self.assertEqual(site_data.check(), 0)
             [r] = site_data.read_checks(log)
             self.assertEqual((r["unitid"], r["outcome"], r["checked_on"]), (rows[1][0], "confirmed", "2026-11-30"))
+
+
+def college(*awards):
+    return {"id": "999999", "name": "Sample College", "city": "Townville", "state": "NJ", "type": "Community college",
+            "kind": "prog", "programs": [{"name": f"P{i}", "award": a, "source_url": "https://example.edu/p", "as_of": "2026-12-01"}
+                                         for i, a in enumerate(awards)]}
+
+
+class CollegePages(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.D = site_data.read_embedded()
+        cls.html = site_data.INDEX.read_text(encoding="utf-8")
+        cls.files = site_data.build_pages(cls.D, cls.html)
+
+    def test_one_page_per_college_on_the_map_and_each_in_the_sitemap(self):
+        cs = [c for c in self.D["inst"] if c["kind"] == "prog"]
+        pages = [r for r in self.files if re.fullmatch(r"college/\d{6}/index.html", r)]
+        self.assertEqual(len(pages), len(cs))
+        sitemap = self.files["sitemap.xml"].decode()
+        for c in cs:
+            self.assertIn(f"<loc>{site_data.BASE}/college/{c['id']}/</loc>", sitemap)
+
+    def test_every_program_source_link_is_on_its_college_page(self):
+        for c in (c for c in self.D["inst"] if c["kind"] == "prog"):
+            page = self.files[f"college/{c['id']}/index.html"].decode()
+            for p in c["programs"]:
+                self.assertIn(f'href="{html.escape(p["source_url"])}"', page, c["id"])
+
+    def test_canonical_and_share_links_use_the_base_address(self):
+        page = self.files["college/135717/index.html"].decode()
+        url = f"{site_data.BASE}/college/135717/"
+        self.assertIn(f'<link rel="canonical" href="{url}">', page)
+        self.assertIn(f'<meta property="og:url" content="{url}">', page)
+        self.assertIn(urllib.parse.quote(url, safe=""), page)
+
+    def test_pages_hold_no_email_addresses_and_load_nothing_from_other_sites(self):
+        for rel, data in self.files.items():
+            if rel.endswith(".html"):
+                page = data.decode()
+                self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.\w", page), rel)
+                self.assertIsNone(re.search(r'<(script|img)[^>]+src="https?://|<link rel="stylesheet"[^>]+href="https?://', page), rel)
+
+    def test_feedback_link_fills_in_the_college(self):
+        page = self.files["college/135717/index.html"].decode()
+        self.assertIn("rff035dbd189648d1998133f46d60f6f5=Miami%20Dade%20College%2C%20FL", page)
+        self.assertIn("r5b0c33d3c1054d1698a8331fa0a1c121=%22A%20college%27s%20information%20is%20wrong%22", page)
+
+    def test_post_text_names_the_range_of_credentials(self):
+        post = lambda *a: site_data.post_text(college(*a), "URL").split(". ")[0]
+        self.assertEqual(post("Certificate"), "Sample College (Townville, NJ) offers an AI certificate")
+        self.assertEqual(post("Certificate", "Certificate"), "Sample College (Townville, NJ) offers 2 AI certificates")
+        self.assertEqual(post("Certificate", "AAS/AS (associate)"),
+                         "Sample College (Townville, NJ) offers 2 AI programs, from a certificate to an associate degree")
+        self.assertEqual(post("BAS/Bachelor's", "AAS/AS (associate)"),
+                         "Sample College (Townville, NJ) offers 2 AI programs, from an associate degree to a bachelor's degree")
+
+    def test_program_names_drop_codes_unless_two_programs_would_look_the_same(self):
+        c = college("Certificate", "AAS/AS (associate)", "Certificate")
+        for p, name in zip(c["programs"], ["AI (A25710)", "AI (C25710)", "AI Data Specialist (10-156-4)"]):
+            p["name"] = name
+        self.assertEqual([site_data.shown_name(p, c) for p in c["programs"]], ["AI (A25710)", "AI (C25710)", "AI Data Specialist"])
+        keep = {"name": "AI Foundations certificate (9 credits)"}
+        self.assertEqual(site_data.shown_name(keep, {"programs": [keep]}), keep["name"])
+
+    def test_a_data_edit_without_pages_is_a_problem(self):
+        self.assertEqual(site_data.pages_problems(self.D, self.html), [])
+        D = json.loads(json.dumps(self.D))
+        next(c for c in D["inst"] if c["kind"] == "prog")["programs"][0]["name"] = "Renamed program"
+        self.assertTrue(any("run pages" in p for p in site_data.pages_problems(D, self.html)))
 
 
 if __name__ == "__main__":

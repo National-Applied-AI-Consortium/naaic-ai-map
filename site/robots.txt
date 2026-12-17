@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://naaic-ai-map.vercel.app/sitemap.xml
+Sitemap: https://national-applied-ai-consortium.github.io/naaic-ai-map/sitemap.xml

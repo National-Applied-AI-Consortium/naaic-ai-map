@@ -9,11 +9,12 @@ Usage (from the repo root):
   python3 scripts/site_data.py growth    # recompute the yearly counts in data/naaic-map.json from growth_progs
   python3 scripts/site_data.py ipeds     # data/ipeds_cip110102_by_year.csv -> the ipeds rows in data/naaic-map.json
   python3 scripts/site_data.py embed     # data/naaic-map.json -> site/index.html
+  python3 scripts/site_data.py pages     # data -> site/college/<unitid>/ pages, sitemap.xml, robots.txt, canonical links
   python3 scripts/site_data.py check     # validate data and site; non-zero exit on any problem
   python3 scripts/site_data.py worklist [FILE]  # every map program and NEEDS-VERIFICATION.md row -> a CSV to check
   python3 scripts/site_data.py record FILE      # results filled in on that CSV -> data/verification-checks.csv
 """
-import csv, datetime, json, pathlib, re, sys, xml.etree.ElementTree as ET
+import base64, csv, datetime, hashlib, html as H, json, pathlib, re, sys, urllib.parse, xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "site" / "index.html"
@@ -23,6 +24,15 @@ NEEDS = ROOT / "NEEDS-VERIFICATION.md"
 CHECKS = ROOT / "data" / "verification-checks.csv"
 WORKLIST = ROOT / "data" / "candidates" / "verification-worklist.csv"
 PREFIX = "const D="
+SITE = ROOT / "site"
+COLLEGE_SRC = ROOT / "scripts" / "college"
+# The map's public address. Canonical links, share links and the sitemap use it.
+# Change it to https://map.naaic.ai when that address is live, then run `pages`.
+BASE = "https://national-applied-ai-consortium.github.io/naaic-ai-map"
+TITLE = "AI Programs at U.S. Community Colleges"
+# Credentials from highest to lowest, as the map ranks them (CT in site/index.html).
+CREDS = [("Bachelor", "bachelor's degree", "bachelor's degrees"), ("associate", "associate degree", "associate degrees"),
+         ("certificate", "certificate", "certificates")]
 
 
 def _split(html):
@@ -270,6 +280,200 @@ def record(path):
     print(f"recorded {len(new)} new check(s) in {CHECKS}")
 
 
+# ---- One page per college (site/college/<unitid>/) ----
+
+def rank(p):
+    """0 for a bachelor's, 1 for an associate degree, 2 for a certificate (the map's fallback)."""
+    return next((i for i, (k, _, _) in enumerate(CREDS) if re.search(k, p["award"], re.I)), 2)
+
+
+def n_of(n, one, many):
+    return f"{n} {one if n == 1 else many}"
+
+
+def post_text(c, url):
+    """The copy-ready LinkedIn post. LinkedIn's share link can't fill in text, so people paste this."""
+    ranks = sorted(rank(p) for p in c["programs"])
+    n = len(ranks)
+    if n == 1:
+        what = f"an AI {CREDS[ranks[0]][1]}"
+    elif ranks[0] == ranks[-1]:
+        what = f"{n} AI {CREDS[ranks[0]][2]}"
+    else:
+        what = f"{n} AI programs, from a {CREDS[ranks[-1]][1]} to a {CREDS[ranks[0]][1]}"
+    what = what.replace("a associate", "an associate")
+    return (f"{c['name']} ({c['city']}, {c['state']}) offers {what}. Every program on the map links to the college's own page."
+            f"\n\nSee them on {TITLE}: {url}")
+
+
+CODE = re.compile(r"\s*\((?:[A-Za-z]{2,5} )?(?=[\w.-]*\d)[A-Z0-9][\w.-]*\)")
+
+
+def shown_name(p, c):
+    """The program name without the college's own code in brackets, such as "(2150)", unless the code is all that
+    tells two of the college's programs apart. Same rule as PN() in site/index.html."""
+    n = CODE.sub("", p["name"])
+    return p["name"] if sum(CODE.sub("", q["name"]) == n for q in c["programs"]) > 1 else n
+
+
+def award_label(p):
+    """The map's credential name, then the college's own name for it when that adds something: "Bachelor's degree · BS"."""
+    kind, detail = CREDS[rank(p)][1].capitalize(), p.get("award_detail") or ""
+    return kind if detail.lower() in ("", kind.lower()) else f"{kind} · {detail}"
+
+
+def page_assets(html):
+    """The font, logo and feedback-form address, taken from site/index.html so they have one source."""
+    font = re.search(r'@font-face\{font-family:"Inter";src:url\(data:font/woff;base64,([A-Za-z0-9+/=]+)\)', html)
+    logo = re.search(r'<img class="logo f" src="data:image/png;base64,([A-Za-z0-9+/=]+)"', html)
+    form = re.search(r'const FORM="([^"]+)",fixURL=c=>`\$\{FORM\}&(r\w+)=\$\{encodeURIComponent\(\'"(.+?)"\'\)\}&(r\w+)=', html)
+    if not (font and logo and form):
+        raise SystemExit("site/index.html: can't find the Inter font, the header logo or the feedback form address")
+    return base64.b64decode(font[1]), base64.b64decode(logo[1]), form
+
+
+def hashed(name, data):
+    stem, ext = name.rsplit(".", 1)
+    return f"{stem}.{hashlib.sha256(data).hexdigest()[:8]}.{ext}"
+
+
+def date_label(d):
+    d = datetime.date.fromisoformat(d)
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+def college_page(c, assets, n_colleges):
+    """One college's page. Every link inside the site is relative, so the page works at any address."""
+    e = lambda s: H.escape(str(s))
+    form, url = assets["form"], f"{BASE}/college/{c['id']}/"
+    answer = '"' + form[3].replace("\\", "") + '"'  # the page's JS string escapes its apostrophe
+    fix = f"{form[1]}&{form[2]}={urllib.parse.quote(answer, safe='')}&{form[4]}={urllib.parse.quote(c['name'] + ', ' + c['state'], safe='')}"
+    progs = sorted(c["programs"], key=rank)
+    n = len(progs)
+    counts = [n_of(sum(rank(p) == i for p in progs), one, many) for i, (_, one, many) in enumerate(CREDS) if any(rank(p) == i for p in progs)]
+    desc = (f"{c['name']} in {c['city']}, {c['state']} offers {n_of(n, 'AI program', 'AI programs')} for college credit "
+            f"({', '.join(counts)}). Each program links to an official college source.")
+    title = f"{c['name']}: AI Programs | {TITLE}"
+    items = "".join(
+        f'<li><span class="pn">{e(shown_name(p, c))}</span><span class="pm">{e(award_label(p))} · '
+        f'<a href="{e(p["source_url"])}" target="_blank" rel="noopener noreferrer">Source: {e(re.sub(r"^www[.]", "", urllib.parse.urlsplit(p["source_url"]).hostname or ""))}<span aria-hidden="true"> ↗</span></a>'
+        f' · checked {date_label(p["as_of"])}</span></li>\n' for p in progs)
+    share = "https://www.linkedin.com/sharing/share-offsite/?url=" + urllib.parse.quote(url, safe="")
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{TITLE}">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{BASE}/college/{assets['card']}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{TITLE}, from the National Applied AI Consortium">
+<meta name="twitter:card" content="summary_large_image">
+<!-- JSON-LD schema goes here (for example CollegeOrUniversity and EducationalOccupationalProgram). -->
+<link rel="stylesheet" href="../{assets['css']}">
+<script src="../{assets['js']}"></script>
+</head>
+<body>
+<header class="band"><div class="in">
+<div class="brand"><img class="logo" src="../{assets['logo']}" alt="National Applied AI Consortium" width="{assets['logo_w']}" height="32"><span class="site">{TITLE}</span></div>
+<a class="back" href="../../">← Back to the map</a>
+</div></header>
+<main>
+<section>
+<p class="eyebrow">College profile</p>
+<h1>{e(c['name'])}</h1>
+<p class="sub">{e(c['city'])}, {e(c['state'])} · {e(c['type'])}</p>
+<ul class="counts"><li class="all">{n_of(n, 'AI program', 'AI programs')}</li>{''.join(f'<li>{x}</li>' for x in counts)}</ul>
+</section>
+<section>
+<h2>Programs</h2>
+<ul class="progs">
+{items}</ul>
+</section>
+<section class="share" aria-labelledby="shareH">
+<h2 id="shareH">Share this college</h2>
+<p class="sub">LinkedIn can't fill in your post for you. Copy the text below, then paste it into your post.</p>
+<div class="btns"><a class="btn pri" href="{e(share)}" target="_blank" rel="noopener noreferrer">Share on LinkedIn<span aria-hidden="true"> ↗</span></a><button class="btn" type="button" data-copy="link" hidden>Copy link</button></div>
+<label for="post">Post text</label>
+<textarea id="post" readonly rows="5">{e(post_text(c, url))}</textarea>
+<div class="btns"><button class="btn" type="button" data-copy="post" hidden>Copy post text</button></div>
+<p class="status" id="copied" role="status"></p>
+</section>
+<footer>
+<a href="{e(fix)}" target="_blank" rel="noopener noreferrer">Info wrong? Tell us<span aria-hidden="true"> ↗</span></a>
+<a href="../../">See all {n_colleges} colleges on the map</a>
+</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def logo_width(png, height=32):
+    w, h = int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")
+    return round(w * height / h)
+
+
+def build_pages(D, html):
+    """Every file `pages` writes, as {path under site/: bytes}."""
+    font, logo, form = page_assets(html)
+    card = (COLLEGE_SRC / "card.png").read_bytes()
+    out = {}
+    assets = {"font": hashed("inter.woff", font), "logo": hashed("naaic-logo.png", logo), "card": hashed("card.png", card),
+              "logo_w": logo_width(logo), "form": form}
+    css = (COLLEGE_SRC / "college.css").read_text(encoding="utf-8").replace("__FONT__", assets["font"]).encode()
+    js = (COLLEGE_SRC / "college.js").read_bytes()
+    assets["css"], assets["js"] = hashed("college.css", css), hashed("college.js", js)
+    for k, data in [("font", font), ("logo", logo), ("card", card), ("css", css), ("js", js)]:
+        out[f"college/{assets[k]}"] = data
+    cs = sorted((c for c in D["inst"] if c["kind"] == "prog"), key=lambda c: c["id"])
+    for c in cs:
+        out[f"college/{c['id']}/index.html"] = college_page(c, assets, len(cs)).encode()
+    locs = [f"{BASE}/"] + [f"{BASE}/college/{c['id']}/" for c in cs]
+    out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in locs) + "</urlset>\n").encode()
+    out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n".encode()
+    return out
+
+
+CANONICAL = re.compile(r'<link rel="canonical" href="[^"]*">')
+HAND_PAGES = {"index.html": "/", "news/index.html": "/news/"}  # hand-written pages whose canonical link `pages` keeps on BASE
+
+
+def pages():
+    files = build_pages(read_embedded(), INDEX.read_text(encoding="utf-8"))
+    for old in (SITE / "college").rglob("*"):
+        if old.is_file() and old.relative_to(SITE).as_posix() not in files:
+            old.unlink()
+    for rel, data in files.items():
+        (SITE / rel).parent.mkdir(parents=True, exist_ok=True)
+        (SITE / rel).write_bytes(data)
+    for rel, path in HAND_PAGES.items():
+        f = SITE / rel
+        f.write_text(CANONICAL.sub(f'<link rel="canonical" href="{BASE}{path}">', f.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+    print(f"wrote {sum(1 for r in files if r.endswith('/index.html'))} college pages, sitemap.xml and robots.txt for {BASE}")
+
+
+def pages_problems(D, html):
+    """Problems if the built pages on disk don't match the data, so a data edit without `pages` can't merge."""
+    files = build_pages(D, html)
+    problems = [f"site/{rel}: out of date (run pages)" for rel, data in files.items()
+                if not (SITE / rel).is_file() or (SITE / rel).read_bytes() != data]
+    problems += [f"{p.relative_to(ROOT)}: not built from the data (run pages)" for p in (SITE / "college").rglob("*")
+                 if p.is_file() and p.relative_to(SITE).as_posix() not in files]
+    for rel, path in HAND_PAGES.items():
+        if f'<link rel="canonical" href="{BASE}{path}">' not in (SITE / rel).read_text(encoding="utf-8"):
+            problems.append(f"site/{rel}: canonical link is not {BASE}{path} (run pages)")
+    return problems
+
+
 def check():
     problems = []
     D = read_embedded()
@@ -324,6 +528,7 @@ def check():
         h = f.read_text(encoding="utf-8")
         if re.search(r"<script[^>]+\bsrc=[\"']https?://", h) or re.search(r"<link[^>]+rel=[\"']stylesheet[\"'][^>]+href=[\"']https?://", h):
             problems.append(f"{f.relative_to(ROOT)}: loads a third-party script or stylesheet")
+    problems += pages_problems(D, html)
     try:
         ET.parse(ROOT / "site" / "feed.xml")
     except ET.ParseError as e:
@@ -345,6 +550,7 @@ if __name__ == "__main__":
     elif cmd == "growth": growth()
     elif cmd == "ipeds": ipeds()
     elif cmd == "embed": embed()
+    elif cmd == "pages": pages()
     elif cmd == "check": sys.exit(check())
     elif cmd == "worklist": worklist(pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else WORKLIST)
     elif cmd == "record" and len(sys.argv) > 2: record(pathlib.Path(sys.argv[2]))
